@@ -82,5 +82,11 @@ files = ["ats_parser", "scripts", "tests"]
 module = ["pdfplumber.*", "pymupdf.*", "fitz.*", "docx.*", "spacy.*", "phonenumbers.*", "tika.*", "pyresparser.*", "lxml.*"]
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+# PyMuPDF ships partial annotations; image fixtures call its drawing API heavily.
+module = ["scripts.build_bad_corpus"]
+disallow_untyped_calls = false
+warn_unused_ignores = false
+
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["typer.Argument", "typer.Option"]

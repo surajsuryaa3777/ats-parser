@@ -255,7 +255,7 @@ def read_docx(path: Path) -> IngestedDoc:
     est_pages = max(page_breaks + 1, -(-body_lines // LINES_PER_PAGE))
     app_pages = _app_pages(path)
     meta = DocMeta(
-        page_count=app_pages or est_pages,
+        page_count=max(app_pages or 1, est_pages),
         tables=tables,
         columns=columns,
         text_boxes=textboxes,

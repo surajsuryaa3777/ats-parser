@@ -53,6 +53,17 @@ def _font_name(base: str) -> str:
 WRAP_FRAC = 0.82
 
 
+def _text_fonts(page: Any) -> set[str]:
+    """Fonts used for letters/digits (symbol-only fallback fonts for bullets are ignored)."""
+    out: set[str] = set()
+    for block in page.get_text("dict").get("blocks", []):
+        for ln in block.get("lines", []):
+            for span in ln.get("spans", []):
+                if any(c.isalnum() for c in span.get("text", "")):
+                    out.add(_font_name(str(span.get("font", ""))))
+    return out
+
+
 def _page_lines(page: Any, pno: int) -> list[Line]:
     """Lines of one page; a line ending near the right margin is joined with the next line
     of the same block (soft-wrapped paragraph)."""
@@ -124,7 +135,8 @@ def _page_lines(page: Any, pno: int) -> list[Line]:
 
 
 def _columns(pdf: Any) -> int:
-    """Detect a vertical gutter with left-aligned, non-date text to its right."""
+    """Detect a second text column: many left-aligned, non-date text segments starting at
+    the same x position in the middle band of the page (30-70% of the width)."""
     best = 1
     for page in pdf.pages:
         words = page.extract_words(keep_blank_chars=False, use_text_flow=False)
@@ -133,25 +145,28 @@ def _columns(pdf: Any) -> int:
         width = float(page.width)
         rows: dict[int, list[dict[str, Any]]] = {}
         for w in words:
-            rows.setdefault(round(float(w["top"]) / 3), []).append(w)
-        right_starts: list[float] = []
-        multi = 0
+            rows.setdefault(round(float(w["top"])), []).append(w)
+        starts: list[int] = []
         for row in rows.values():
             row.sort(key=lambda w: float(w["x0"]))
+            segments: list[list[dict[str, Any]]] = [[row[0]]]
             for a, b in itertools.pairwise(row):
-                gap = float(b["x0"]) - float(a["x1"])
-                if gap > 0.06 * width:
-                    right_text = " ".join(
-                        w["text"] for w in row if float(w["x0"]) >= float(b["x0"])
-                    )
-                    if find_range(right_text) is None and strip_dates(right_text):
-                        right_starts.append(round(float(b["x0"])))
-                        multi += 1
-                    break
-        if multi >= 6 and len(rows) > 0 and multi / len(rows) >= 0.25:
-            mode = statistics.mode(right_starts)
-            aligned = sum(1 for x in right_starts if abs(x - mode) <= 3)
-            if aligned >= 0.6 * len(right_starts):
+                if float(b["x0"]) - float(a["x1"]) > 0.04 * width:
+                    segments.append([])
+                segments[-1].append(b)
+            for seg in segments:
+                x0 = float(seg[0]["x0"])
+                text = " ".join(str(w["text"]) for w in seg)
+                if (
+                    0.3 * width <= x0 <= 0.7 * width
+                    and strip_dates(text)
+                    and find_range(text) is None
+                ):
+                    starts.append(round(x0))
+        if len(starts) >= 6:
+            mode = statistics.mode(starts)
+            aligned = sum(1 for x in starts if abs(x - mode) <= 2)
+            if aligned >= 6:
                 best = max(best, 2)
     return best
 
@@ -178,9 +193,7 @@ def read_pdf(path: Path) -> IngestedDoc:
         page_count = doc.page_count
         for pno, page in enumerate(doc, start=1):
             lines.extend(_page_lines(page, pno))
-            for f in page.get_fonts(full=True):
-                if f[3]:
-                    fonts.add(_font_name(str(f[3])))
+            fonts.update(_text_fonts(page))
             height = float(page.rect.height) or 1.0
             for img in page.get_images(full=True):
                 xref = img[0]

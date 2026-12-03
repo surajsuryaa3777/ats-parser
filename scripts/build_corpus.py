@@ -122,7 +122,12 @@ def _heading(d: DocxDocument, text: str, caps: bool = True) -> None:
 
 
 def _sections_tail(
-    d: DocxDocument, r: Resume, names: dict[str, str], caps: bool, skills_inline: bool
+    d: DocxDocument,
+    r: Resume,
+    names: dict[str, str],
+    caps: bool,
+    skills_inline: bool,
+    date_style: str = "mon",
 ) -> None:
     if r.skills:
         _heading(d, names["skills"], caps)
@@ -136,7 +141,7 @@ def _sections_tail(
             bits = (
                 [c.name]
                 + ([c.issuer] if c.issuer else [])
-                + ([fmt_date(c.date_iso, "mon")] if c.date_iso else [])
+                + ([fmt_date(c.date_iso, date_style)] if c.date_iso else [])
             )
             _p(d, ", ".join(bits))
     if r.languages:
@@ -199,6 +204,7 @@ def _compact(d: DocxDocument, r: Resume) -> None:
         },
         True,
         False,
+        "slash",
     )
 
 
@@ -260,6 +266,7 @@ def _title_at(d: DocxDocument, r: Resume) -> None:
         },
         True,
         True,
+        "iso",
     )
 
 

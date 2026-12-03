@@ -123,3 +123,23 @@ def diff(
     emit(payload, as_json)
     if any(r["fields_ok"] != r["fields_total"] for r in payload["backends"].values()):
         raise typer.Exit(code=1)
+
+
+@app.command()
+def lint(
+    file: Path = typer.Argument(..., exists=True, dir_okay=False, help="DOCX, PDF or TXT."),
+    as_json: bool = JsonOpt,
+) -> None:
+    """Check ATS formatting rules L001-L012. Exits 1 when any violation is found.
+
+    Example: ``ats-parser lint data/bad_corpus/b01_table.docx --json``.
+    """
+    from ats_parser.ingest import load_document
+    from ats_parser.linter import lint_document
+
+    report = run_or_fail(lambda: lint_document(load_document(file)), as_json)
+    payload = report.model_dump(mode="json")
+    payload["rule_ids"] = report.rule_ids
+    emit(payload, as_json)
+    if report.violations:
+        raise typer.Exit(code=1)

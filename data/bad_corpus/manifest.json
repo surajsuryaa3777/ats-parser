@@ -1,0 +1,248 @@
+[
+  {
+    "file": "b01_table.docx",
+    "ground_truth": "r001",
+    "expected": [
+      "L001"
+    ],
+    "note": "L001: skills laid out in a bordered table."
+  },
+  {
+    "file": "b02_table.pdf",
+    "ground_truth": "r004",
+    "expected": [
+      "L001"
+    ],
+    "note": "L001: skills laid out in a bordered table."
+  },
+  {
+    "file": "b03_columns.docx",
+    "ground_truth": "r007",
+    "expected": [
+      "L002"
+    ],
+    "note": "L002: two-column section layout."
+  },
+  {
+    "file": "b04_columns.pdf",
+    "ground_truth": "r008",
+    "expected": [
+      "L002"
+    ],
+    "note": "L002: two-column section layout."
+  },
+  {
+    "file": "b05_header_contact.docx",
+    "ground_truth": "r003",
+    "expected": [
+      "L003"
+    ],
+    "note": "L003: email and phone moved into the page header."
+  },
+  {
+    "file": "b06_header_contact.pdf",
+    "ground_truth": "r006",
+    "expected": [
+      "L003"
+    ],
+    "note": "L003: email and phone moved into the page header."
+  },
+  {
+    "file": "b07_icons.docx",
+    "ground_truth": "r002",
+    "expected": [
+      "L004"
+    ],
+    "note": "L004: small icons next to the contact line."
+  },
+  {
+    "file": "b08_icons.pdf",
+    "ground_truth": "r009",
+    "expected": [
+      "L004"
+    ],
+    "note": "L004: small icons next to the contact line."
+  },
+  {
+    "file": "b09_photo.docx",
+    "ground_truth": "r005",
+    "expected": [
+      "L004"
+    ],
+    "note": "L004: a headshot photo."
+  },
+  {
+    "file": "b10_headings.docx",
+    "ground_truth": "r001",
+    "expected": [
+      "L005"
+    ],
+    "note": "L005: creative headings instead of EXPERIENCE / SKILLS."
+  },
+  {
+    "file": "b11_headings.pdf",
+    "ground_truth": "r010",
+    "expected": [
+      "L005"
+    ],
+    "note": "L005: creative headings instead of EXPERIENCE / SKILLS."
+  },
+  {
+    "file": "b12_heading_one.txt",
+    "ground_truth": "r004",
+    "expected": [
+      "L005"
+    ],
+    "note": "L005: one creative heading (education)."
+  },
+  {
+    "file": "b13_mixed_dates.docx",
+    "ground_truth": "r002",
+    "expected": [
+      "L006"
+    ],
+    "note": "L006: second role uses MM/YYYY while the rest use 'Mon YYYY'."
+  },
+  {
+    "file": "b14_mixed_dates.pdf",
+    "ground_truth": "r005",
+    "expected": [
+      "L006"
+    ],
+    "note": "L006: second role uses MM/YYYY while the rest use 'Mon YYYY'."
+  },
+  {
+    "file": "b15_no_phone.docx",
+    "ground_truth": "r007",
+    "expected": [
+      "L007"
+    ],
+    "note": "L007: phone number omitted."
+  },
+  {
+    "file": "b16_no_email.txt",
+    "ground_truth": "r008",
+    "expected": [
+      "L007"
+    ],
+    "note": "L007: email omitted."
+  },
+  {
+    "file": "b17_rating_dots.docx",
+    "ground_truth": "r003",
+    "expected": [
+      "L008"
+    ],
+    "note": "L008: dot ratings on skills."
+  },
+  {
+    "file": "b18_rating_scores.pdf",
+    "ground_truth": "r006",
+    "expected": [
+      "L008"
+    ],
+    "note": "L008: numeric self-ratings in the skills section."
+  },
+  {
+    "file": "b19_rating_bars.docx",
+    "ground_truth": "r009",
+    "expected": [
+      "L008"
+    ],
+    "note": "L008: graphical skill bars (thin images)."
+  },
+  {
+    "file": "b20_text_image.docx",
+    "ground_truth": "r010",
+    "expected": [
+      "L009"
+    ],
+    "note": "L009: a certification line pasted as an image."
+  },
+  {
+    "file": "b21_text_image.pdf",
+    "ground_truth": "r001",
+    "expected": [
+      "L009"
+    ],
+    "note": "L009: a certification line pasted as an image."
+  },
+  {
+    "file": "b22_long.docx",
+    "ground_truth": "r002",
+    "expected": [
+      "L010"
+    ],
+    "note": "L010: padded to more than two pages."
+  },
+  {
+    "file": "b23_long.pdf",
+    "ground_truth": "r003",
+    "expected": [
+      "L010"
+    ],
+    "note": "L010: padded to more than two pages."
+  },
+  {
+    "file": "b24_font.docx",
+    "ground_truth": "r004",
+    "expected": [
+      "L011"
+    ],
+    "note": "L011: decorative font for the whole document."
+  },
+  {
+    "file": "b25_font.pdf",
+    "ground_truth": "r005",
+    "expected": [
+      "L011"
+    ],
+    "note": "L011: decorative font for the whole document."
+  },
+  {
+    "file": "b26_textbox.docx",
+    "ground_truth": "r006",
+    "expected": [
+      "L012"
+    ],
+    "note": "L012: summary placed inside a text box."
+  },
+  {
+    "file": "b27_table_icons_font.docx",
+    "ground_truth": "r007",
+    "expected": [
+      "L001",
+      "L004",
+      "L011"
+    ],
+    "note": "L001 + L004 + L011."
+  },
+  {
+    "file": "b28_header_dates_textbox.docx",
+    "ground_truth": "r008",
+    "expected": [
+      "L003",
+      "L006",
+      "L012"
+    ],
+    "note": "L003 + L006 + L012."
+  },
+  {
+    "file": "b29_columns_ratings.pdf",
+    "ground_truth": "r009",
+    "expected": [
+      "L002",
+      "L008"
+    ],
+    "note": "L002 + L008."
+  },
+  {
+    "file": "b30_heading_noemail.docx",
+    "ground_truth": "r010",
+    "expected": [
+      "L005",
+      "L007"
+    ],
+    "note": "L005 + L007."
+  }
+]

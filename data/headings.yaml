@@ -69,6 +69,8 @@ fonts:
     helvetica-bold: Helvetica
     symbol: Symbol
     opensymbol: Symbol
+    open symbol: Symbol
+    dejavu sans: DejaVu Sans
 
 lexicon:
   job_title_keywords: [engineer, developer, manager, analyst, director, consultant, specialist, officer, coordinator, lead, head, accountant, designer, architect, administrator, scientist, nurse, teacher, lecturer, assistant, associate, executive, supervisor, technician, representative, advisor, planner, auditor, intern, president, vp, founder, controller, strategist, recruiter, pharmacist, physician, editor, writer, researcher, owner, partner, agent, operator, programmer, tester, receptionist, cashier, chef, buyer, trainer, coach, therapist, inspector, surveyor, product owner, scrum master]
