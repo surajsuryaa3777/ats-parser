@@ -193,3 +193,39 @@ def export(
     emit(payload, as_json)
     if verify and not all(f["roundtrip_ok"] and not f["lint"] for f in payload["files"]):
         raise typer.Exit(code=1)
+
+
+@app.command()
+def preview(
+    file: Path = typer.Argument(..., exists=True, dir_okay=False, help="DOCX, PDF or TXT."),
+    truth: Path | None = typer.Option(None, "--truth", "-t", help="Ground-truth JSON (optional)."),
+    backend: str = typer.Option("heuristic", "--backend", "-b", help="Backend(s) or 'all'."),
+    platform: str = typer.Option("generic", "--platform", help="Label for the target platform."),
+    out: Path | None = typer.Option(None, "--out", "-o", help="Write HTML here."),
+    as_json: bool = JsonOpt,
+) -> None:
+    """Render the ATS Preview: per field ✅/❌/⚠️ plus the raw text each parser saw.
+
+    Example: ``ats-parser preview cv.pdf -o preview.html``.
+    """
+    from ats_parser.ingest import load_document
+    from ats_parser.preview import build_preview, render_html
+    from ats_parser.service import load_truth, resolve_backends
+
+    def go() -> dict[str, Any]:
+        doc = load_document(file)
+        gt = load_truth(truth) if truth else None
+        bundle = build_preview(doc, file.stem, resolve_backends(backend), gt, platform)
+        html_out = out or file.with_suffix(".preview.html")
+        html_out.write_text(render_html(bundle), encoding="utf-8")
+        return {
+            "html": str(html_out),
+            "previews": [p.model_dump(mode="json") for p in bundle.previews],
+            "summary": {
+                p.diff.backend: f"{p.fields_ok}/{p.fields_total} fields parsed"
+                for p in bundle.previews
+                if p.diff
+            },
+        }
+
+    emit(run_or_fail(go, as_json), as_json)
