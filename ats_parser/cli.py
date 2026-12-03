@@ -3,19 +3,22 @@
 Every command exits non-zero on failure and prints machine-readable JSON with ``--json``.
 
 Example:
-    $ ats-parser version --json
-    {"version": "0.1.0"}
+    $ ats-parser parse data/corpus/r001.pdf --json
+    $ ats-parser diff data/corpus/r001.pdf --json
 """
 
 from __future__ import annotations
 
 import json
 import logging
-from typing import Any
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, TypeVar
 
 import typer
 
 from ats_parser import __version__
+from ats_parser.diff import per_category
 
 app = typer.Typer(
     name="ats-parser",
@@ -23,10 +26,13 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 log = logging.getLogger("ats_parser")
+T = TypeVar("T")
+
+JsonOpt = typer.Option(False, "--json", help="Emit compact machine-readable JSON.")
 
 
 def emit(payload: Any, as_json: bool) -> None:
-    """Write a payload to stdout as canonical JSON or readable text.
+    """Write a payload to stdout as canonical JSON.
 
     Example: ``emit({"ok": True}, as_json=True)`` prints ``{"ok": true}``.
     """
@@ -34,6 +40,19 @@ def emit(payload: Any, as_json: bool) -> None:
         typer.echo(json.dumps(payload, sort_keys=True, ensure_ascii=False))
     else:
         typer.echo(json.dumps(payload, indent=2, sort_keys=True, ensure_ascii=False))
+
+
+def run_or_fail(fn: Callable[[], T], as_json: bool) -> T:
+    """Run ``fn``; on a known error print it (JSON if requested) and exit 1.
+
+    Example: ``run_or_fail(lambda: 1, False) == 1``.
+    """
+    try:
+        return fn()
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:
+        log.debug("command failed", exc_info=True)
+        emit({"error": type(exc).__name__, "message": str(exc)}, as_json)
+        raise typer.Exit(code=1) from exc
 
 
 @app.callback()
@@ -46,6 +65,61 @@ def main(verbose: bool = typer.Option(False, "--verbose", "-v", help="Debug logg
 
 
 @app.command()
-def version(as_json: bool = typer.Option(False, "--json", help="Emit JSON.")) -> None:
+def version(as_json: bool = JsonOpt) -> None:
     """Print the package version. Example: ``ats-parser version --json``."""
     emit({"version": __version__}, as_json)
+
+
+@app.command()
+def parse(
+    file: Path = typer.Argument(..., exists=True, dir_okay=False, help="DOCX, PDF or TXT."),
+    backend: str = typer.Option("heuristic", "--backend", "-b", help="Backend or 'all'."),
+    include_raw: bool = typer.Option(False, "--raw", help="Include raw extracted text."),
+    as_json: bool = JsonOpt,
+) -> None:
+    """Parse a resume into the shared schema. Example: ``ats-parser parse cv.pdf --json``."""
+    from ats_parser.service import parse_file, resolve_backends
+
+    def go() -> list[dict[str, Any]]:
+        out = []
+        for b in resolve_backends(backend):
+            pr = parse_file(file, b).model_dump(mode="json")
+            if not include_raw:
+                pr.pop("raw_text", None)
+            out.append(pr)
+        return out
+
+    results = run_or_fail(go, as_json)
+    emit(results[0] if len(results) == 1 else results, as_json)
+
+
+@app.command()
+def diff(
+    file: Path = typer.Argument(..., exists=True, dir_okay=False),
+    truth: Path | None = typer.Option(None, "--truth", "-t", help="Ground-truth JSON."),
+    backend: str = typer.Option("heuristic", "--backend", "-b", help="Backend(s) or 'all'."),
+    as_json: bool = JsonOpt,
+) -> None:
+    """Field-level diff vs ground truth, with a per-backend breakdown.
+
+    Defaults ``--truth`` to ``data/ground_truth/<stem>.json``. Exits 1 if any field mismatches.
+    Example: ``ats-parser diff data/corpus/r001.pdf --json``.
+    """
+    from ats_parser.service import default_truth_for, diff_file, load_truth, resolve_backends
+
+    def go() -> dict[str, Any]:
+        tpath = truth or default_truth_for(file)
+        if tpath is None:
+            raise FileNotFoundError(f"no ground truth for {file.name}; pass --truth")
+        reps = diff_file(file, load_truth(tpath), resolve_backends(backend))
+        return {
+            "resume_id": file.stem,
+            "backends": {r.backend: r.model_dump(mode="json") for r in reps},
+            "summary": {r.backend: f"{r.fields_ok}/{r.fields_total} fields parsed" for r in reps},
+            "per_category": {r.backend: per_category([r]) for r in reps},
+        }
+
+    payload = run_or_fail(go, as_json)
+    emit(payload, as_json)
+    if any(r["fields_ok"] != r["fields_total"] for r in payload["backends"].values()):
+        raise typer.Exit(code=1)

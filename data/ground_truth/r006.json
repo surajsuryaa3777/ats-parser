@@ -1,0 +1,60 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2016-11",
+      "issuer": "PMI",
+      "name": "Project Management Professional (PMP)"
+    }
+  ],
+  "contact": {
+    "email": "omar.almansoori@example.com",
+    "linkedin": null,
+    "location": "Khalifa City, Abu Dhabi, UAE",
+    "phone": "+971551234567",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "end_iso": "2012-06",
+      "institution": "Khalifa University",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2008-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Omar bin Khalid Al-Mansoori",
+  "projects": [],
+  "skills": [
+    "Project Management",
+    "Primavera P6",
+    "Stakeholder Management",
+    "Contract Administration"
+  ],
+  "summary": "Project manager delivering government infrastructure programmes.",
+  "work": [
+    {
+      "bullets": [
+        "Delivered AED 600M road programme on schedule."
+      ],
+      "company": "Emirates Infrastructure Authority",
+      "end_iso": null,
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2018-03",
+      "title": "Senior Project Manager"
+    },
+    {
+      "bullets": [
+        "Coordinated 40 subcontractors."
+      ],
+      "company": "Falcon Contracting LLC",
+      "end_iso": "2018-02",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2012-10",
+      "title": "Project Engineer"
+    }
+  ]
+}

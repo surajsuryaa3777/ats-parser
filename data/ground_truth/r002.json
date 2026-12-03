@@ -1,0 +1,70 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2018-03",
+      "issuer": "ASQ",
+      "name": "Lean Six Sigma Green Belt"
+    }
+  ],
+  "contact": {
+    "email": "m.alharbi@example.com",
+    "linkedin": null,
+    "location": "Riyadh, Saudi Arabia",
+    "phone": "+966551234567",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Chemical Engineering",
+      "end_iso": "2014-06",
+      "institution": "King Fahd University of Petroleum and Minerals",
+      "location": "Dhahran, Saudi Arabia",
+      "start_iso": "2009-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Mohammed Abdullah Al-Harbi",
+  "projects": [],
+  "skills": [
+    "Aspen HYSYS",
+    "Process Safety",
+    "Six Sigma",
+    "AutoCAD"
+  ],
+  "summary": "Process engineer with experience across refining operations and plant optimization.",
+  "work": [
+    {
+      "bullets": [
+        "Owned debottlenecking studies for two crackers."
+      ],
+      "company": "Najd Petrochemical Company",
+      "end_iso": null,
+      "location": "Jubail, Saudi Arabia",
+      "start_iso": "2020-01",
+      "title": "Lead Process Engineer"
+    },
+    {
+      "bullets": [
+        "Ran HAZOP reviews for 12 units."
+      ],
+      "company": "Najd Petrochemical Company",
+      "end_iso": "2019-12",
+      "location": "Jubail, Saudi Arabia",
+      "start_iso": "2016-07",
+      "title": "Process Engineer"
+    },
+    {
+      "bullets": [
+        "Supported shutdown planning."
+      ],
+      "company": "Gulf Refining Services Ltd",
+      "end_iso": "2016-06",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2014-09",
+      "title": "Graduate Engineer"
+    }
+  ]
+}

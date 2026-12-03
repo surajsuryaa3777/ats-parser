@@ -1,0 +1,62 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2017-09",
+      "issuer": "Cisco",
+      "name": "Cisco Certified Network Professional"
+    }
+  ],
+  "contact": {
+    "email": "youssef.elamrani@example.com",
+    "linkedin": null,
+    "location": "Seef, Manama, Bahrain",
+    "phone": "+97336123456",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Science in Computer Networks",
+      "end_iso": "2014-02",
+      "institution": "Mohammed V University",
+      "location": "Rabat, Morocco",
+      "start_iso": "2012-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "name": "Youssef El-Amrani",
+  "projects": [],
+  "skills": [
+    "Cisco Networking",
+    "Linux",
+    "VMware",
+    "Azure",
+    "ITIL"
+  ],
+  "summary": "IT infrastructure lead for banking networks.",
+  "work": [
+    {
+      "bullets": [
+        "Ran a 99.98% uptime core network."
+      ],
+      "company": "Gulf Pearl Bank B.S.C.",
+      "end_iso": null,
+      "location": "Manama, Bahrain",
+      "start_iso": "2019-02",
+      "title": "IT Infrastructure Lead"
+    },
+    {
+      "bullets": [
+        "Managed 300 Linux servers."
+      ],
+      "company": "Atlas Telecom Services",
+      "end_iso": "2018-12",
+      "location": "Casablanca, Morocco",
+      "start_iso": "2014-03",
+      "title": "Systems Administrator"
+    }
+  ]
+}

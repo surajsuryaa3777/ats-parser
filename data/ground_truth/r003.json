@@ -1,0 +1,63 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "fatima.hassan@example.com",
+    "linkedin": null,
+    "location": "Al Barsha, Dubai, UAE",
+    "phone": "+971501234567",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Business Administration",
+      "end_iso": "2016-04",
+      "institution": "American University in Dubai",
+      "location": "Dubai, UAE",
+      "start_iso": "2014-09"
+    },
+    {
+      "degree": "Bachelor of Arts in Mass Communication",
+      "end_iso": "2014-06",
+      "institution": "University of Sharjah",
+      "location": "Sharjah, UAE",
+      "start_iso": "2010-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English",
+    "French"
+  ],
+  "name": "Fatima Al Zahra Hassan",
+  "projects": [],
+  "skills": [
+    "Digital Marketing",
+    "Google Analytics",
+    "SEO",
+    "Arabic Copywriting",
+    "HubSpot"
+  ],
+  "summary": "Marketing manager returning after a two-year career break, focused on digital campaigns in the GCC.",
+  "work": [
+    {
+      "bullets": [
+        "Grew e-commerce revenue 35% year on year."
+      ],
+      "company": "Oasis Retail Group LLC",
+      "end_iso": null,
+      "location": "Dubai, UAE",
+      "start_iso": "2022-02",
+      "title": "Marketing Manager"
+    },
+    {
+      "bullets": [
+        "Managed AED 4M annual paid media budget."
+      ],
+      "company": "Pearl Media FZ-LLC",
+      "end_iso": "2019-12",
+      "location": "Dubai, UAE",
+      "start_iso": "2016-05",
+      "title": "Digital Marketing Specialist"
+    }
+  ]
+}

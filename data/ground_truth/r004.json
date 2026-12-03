@@ -1,0 +1,60 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2018-06",
+      "issuer": "CFA Institute",
+      "name": "CFA Level II"
+    }
+  ],
+  "contact": {
+    "email": "james.oconnor@example.com",
+    "linkedin": null,
+    "location": "London, United Kingdom",
+    "phone": "+442079460958",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Economics",
+      "end_iso": "2016-06",
+      "institution": "University of Manchester",
+      "location": "Manchester, UK",
+      "start_iso": "2013-09"
+    }
+  ],
+  "languages": [
+    "English"
+  ],
+  "name": "James O'Connor",
+  "projects": [],
+  "skills": [
+    "Financial Modelling",
+    "Excel",
+    "Valuation",
+    "Bloomberg",
+    "SQL"
+  ],
+  "summary": "Financial analyst covering European infrastructure assets.",
+  "work": [
+    {
+      "bullets": [
+        "Built three-statement models for 15 transactions."
+      ],
+      "company": "Thames Capital Partners",
+      "end_iso": null,
+      "location": "London, UK",
+      "start_iso": "2019-09",
+      "title": "Senior Financial Analyst"
+    },
+    {
+      "bullets": [
+        "Prepared investment committee papers."
+      ],
+      "company": "Kensington Advisory Ltd",
+      "end_iso": "2019-08",
+      "location": "London, UK",
+      "start_iso": "2016-09",
+      "title": "Financial Analyst"
+    }
+  ]
+}

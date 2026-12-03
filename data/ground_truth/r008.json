@@ -1,0 +1,60 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2023-02",
+      "issuer": "American Heart Association",
+      "name": "Advanced Cardiovascular Life Support"
+    }
+  ],
+  "contact": {
+    "email": "sarah.tr@example.com",
+    "linkedin": null,
+    "location": "Chicago, IL, USA",
+    "phone": "+13125550178",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Nursing",
+      "end_iso": "2016-05",
+      "institution": "Loyola University Chicago",
+      "location": "Chicago, IL",
+      "start_iso": "2012-08"
+    }
+  ],
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "name": "Sarah Thompson-Reyes",
+  "projects": [],
+  "skills": [
+    "Critical Care",
+    "Patient Assessment",
+    "Epic EHR",
+    "ACLS"
+  ],
+  "summary": "Registered nurse with ICU and emergency department experience.",
+  "work": [
+    {
+      "bullets": [
+        "Cared for 2-3 critical patients per shift."
+      ],
+      "company": "Lakeshore General Hospital",
+      "end_iso": null,
+      "location": "Chicago, IL",
+      "start_iso": "2019-05",
+      "title": "ICU Registered Nurse"
+    },
+    {
+      "bullets": [
+        "Triage for a 45-bed department."
+      ],
+      "company": "Prairie Health Hospital",
+      "end_iso": "2019-04",
+      "location": "Evanston, IL",
+      "start_iso": "2016-06",
+      "title": "Emergency Department Nurse"
+    }
+  ]
+}

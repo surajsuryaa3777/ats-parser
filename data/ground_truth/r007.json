@@ -1,0 +1,54 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "chen.wei@example.com",
+    "linkedin": null,
+    "location": "Singapore",
+    "phone": "+6591234567",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Arts in Industrial Design",
+      "end_iso": "2017-05",
+      "institution": "National University of Singapore",
+      "location": "Singapore",
+      "start_iso": "2013-08"
+    }
+  ],
+  "languages": [
+    "English",
+    "Mandarin"
+  ],
+  "name": "Chen Wei",
+  "projects": [],
+  "skills": [
+    "Figma",
+    "User Research",
+    "Prototyping",
+    "Design Systems"
+  ],
+  "summary": "Product designer focused on fintech mobile apps.",
+  "work": [
+    {
+      "bullets": [
+        "Redesigned onboarding, raising completion from 52% to 71%."
+      ],
+      "company": "Merlion Fintech Pte Ltd",
+      "end_iso": null,
+      "location": "Singapore",
+      "start_iso": "2020-08",
+      "title": "Product Designer"
+    },
+    {
+      "bullets": [
+        "Ran 60 usability sessions."
+      ],
+      "company": "Straits Digital Studio",
+      "end_iso": "2020-07",
+      "location": "Singapore",
+      "start_iso": "2018-01",
+      "title": "UX Designer"
+    }
+  ]
+}
