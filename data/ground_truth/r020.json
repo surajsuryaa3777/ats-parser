@@ -1,0 +1,51 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "hamad.bin.mariam.al.mazrouei@example.com",
+    "linkedin": null,
+    "location": "Al Olaya, Riyadh, Saudi Arabia",
+    "phone": "+966559954962",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Arts in English Literature",
+      "end_iso": "2023-06",
+      "institution": "London School of Economics",
+      "location": "Riyadh, Saudi Arabia",
+      "start_iso": "2019-09"
+    },
+    {
+      "degree": "LLB Law",
+      "end_iso": "2019-06",
+      "institution": "Heriot-Watt University",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2015-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Hamad bin Mariam Al Mazrouei",
+  "projects": [],
+  "skills": [
+    "HVAC",
+    "Electrical Installation",
+    "Preventive Maintenance",
+    "PLC"
+  ],
+  "summary": "Maintenance Supervisor with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Reduced downtime by 15%."
+      ],
+      "company": "Northwind Analytics",
+      "end_iso": "2026-11",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2024-04",
+      "title": "Maintenance Supervisor"
+    }
+  ]
+}

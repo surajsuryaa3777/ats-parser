@@ -51,11 +51,15 @@ MONTHS_LONG = [
     "December",
 ]
 TEMPLATES = ["classic", "compact", "company_first", "title_at"]
+# r011+ also rotate through a fifth layout the parser was not developed against.
+TEMPLATES_EXT = [*TEMPLATES, "paren"]
 
 
 def template_for(resume_id: str) -> str:
     """Pick a layout deterministically. Example: ``template_for("r002") == "compact"``."""
     n = int("".join(c for c in resume_id if c.isdigit()) or "0")
+    if n > 10:
+        return TEMPLATES_EXT[(n - 1) % len(TEMPLATES_EXT)]
     return TEMPLATES[(n - 1) % len(TEMPLATES)]
 
 
@@ -270,11 +274,46 @@ def _title_at(d: DocxDocument, r: Resume) -> None:
     )
 
 
+def _paren(d: DocxDocument, r: Resume) -> None:
+    _p(d, r.name or "", bold=True, size=18)
+    c = r.contact
+    if c.phone:
+        _p(d, f"Mobile: {fmt_phone(c.phone)}")
+    if c.email:
+        _p(d, f"E-mail: {c.email}")
+    if c.location:
+        _p(d, f"Location: {c.location}")
+    if r.summary:
+        _heading(d, "Career Objective", caps=False)
+        _p(d, r.summary)
+    _heading(d, "Work History", caps=False)
+    for w in r.work:
+        _p(d, " | ".join(x for x in [w.company, w.location] if x), bold=True)
+        _p(d, f"{w.title} ({fmt_date(w.start_iso, 'mon')} – {fmt_date(w.end_iso, 'mon')})")
+        _bullets(d, w.bullets)
+    _heading(d, "Qualifications", caps=False)
+    for e in r.education:
+        _p(
+            d,
+            f"{e.degree} ({fmt_date(e.start_iso, 'mon')} – {fmt_date(e.end_iso, 'mon')})",
+            bold=True,
+        )
+        _p(d, ", ".join(x for x in [e.institution, e.location] if x))
+    _sections_tail(
+        d,
+        r,
+        {"skills": "Key Skills", "certifications": "Certificates", "languages": "Language Skills"},
+        False,
+        False,
+    )
+
+
 RENDERERS: dict[str, Callable[[DocxDocument, Resume], None]] = {
     "classic": _classic,
     "compact": _compact,
     "company_first": _company_first,
     "title_at": _title_at,
+    "paren": _paren,
 }
 
 

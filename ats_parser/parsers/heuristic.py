@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any, Literal
@@ -120,10 +121,14 @@ def _split_geo_suffix(text: str) -> tuple[str, str | None]:
         if len(pieces) == 1 and is_geo(pieces[0]) and not _has_any_kw(pieces[0]):
             return "", pieces[0]
         return text, None
+    terms = load_resources().lexicon.geo_terms()
     k = 1
     while k < len(pieces):
-        cand = pieces[len(pieces) - k - 1]
+        idx = len(pieces) - k - 1
+        cand = pieces[idx]
         if _has_any_kw(cand) or len(cand.split()) > 3:
+            break
+        if idx == 0 and fold(cand).strip(" .") not in terms:
             break
         k += 1
     head = ", ".join(pieces[: len(pieces) - k])
@@ -139,7 +144,11 @@ def _tokens(text: str, mode: Literal["work", "edu"]) -> list[tuple[Kind, str]]:
         if not part:
             continue
         m = _AT.match(part)
-        if mode == "work" and m and _has("title", m.group("left")):
+        if (
+            mode == "work"
+            and m
+            and (_has("title", m.group("left")) or _has("org", m.group("right")))
+        ):
             out.append(("title", m.group("left").strip(" ,")))
             part = m.group("right")
         head, geo = _split_geo_suffix(part)
@@ -270,9 +279,18 @@ def _extract_contact(
     location = None
     name = None
     for seg in _contact_segments(pool):
-        if EMAIL_RE.search(seg) or URL_RE.search(seg) or sum(c.isdigit() for c in seg) >= 5:
+        po_box = bool(re.match(r"(?i)^p\.?\s?o\.?\s*box\s+\d+", seg))
+        if (
+            EMAIL_RE.search(seg)
+            or URL_RE.search(seg)
+            or (sum(c.isdigit() for c in seg) >= 5 and not po_box)
+        ):
             continue
-        if location is None and is_geo(seg) and not _has_any_kw(seg):
+        if (
+            location is None
+            and is_geo(seg)
+            and not (_has("title", seg) or _has("org", seg) or _has("inst", seg))
+        ):
             location = seg
             continue
         if name is None and _looks_like_name(seg):
@@ -309,6 +327,7 @@ def _looks_like_name(seg: str) -> bool:
 @dataclass
 class _Entry:
     header: list[str] = field(default_factory=list)
+    date_line: str = ""
     start: str | None = None
     end: str | None = None
     has_dates: bool = False
@@ -317,23 +336,44 @@ class _Entry:
 
 def _is_description(ln: Line) -> bool:
     t = ln.text
-    return ln.bullet or len(t.split()) >= _DESC_WORDS or (t.endswith(".") and len(t.split()) > 5)
+    if ln.bullet or len(t.split()) >= _DESC_WORDS:
+        return True
+    # A sentence ending in a full stop, unless the stop belongs to "Co." / "Inc." etc.
+    # Short achievement lines usually open with a past-tense verb ("Supervised a ward.").
+    words = t.split()
+    sentence = len(words) > 5 or (len(words) >= 3 and words[0].lower().endswith("ed"))
+    return t.endswith(".") and sentence and not _patterns()["org"].search(fold(words[-1]))
 
 
-def _entries(lines: list[Line], allow_single_date: bool) -> list[_Entry]:
+Wants = Callable[["_Entry", str], bool]
+
+
+def _entries(
+    lines: list[Line], allow_single_date: bool, wants: Wants | None = None
+) -> list[_Entry]:
+    """Group lines into entries anchored on date lines.
+
+    ``wants(entry, line)`` lets a line that directly follows a date line complete that
+    entry (e.g. an institution printed under "Degree (2014 - 2018)").
+    """
     entries: list[_Entry] = []
     pending: list[str] = []
+    just_closed = False
     for ln in lines:
         rng = None if ln.bullet else find_range(ln.text)
         if rng is None and _is_description(ln):
             if entries:
                 entries[-1].bullets.append(ln.text)
+            just_closed = False
             continue
         if rng:
-            rest = strip_dates(ln.text).strip(" ,;:|-")
+            rest = strip_dates(ln.text).strip(" ,;:|-()")
             header = [*pending, rest] if rest else list(pending)
-            entries.append(_Entry(header=header, start=rng.start, end=rng.end, has_dates=True))
+            entries.append(
+                _Entry(header=header, start=rng.start, end=rng.end, has_dates=True, date_line=rest)
+            )
             pending = []
+            just_closed = True
             continue
         if allow_single_date:
             dates = find_dates(ln.text)
@@ -341,9 +381,21 @@ def _entries(lines: list[Line], allow_single_date: bool) -> list[_Entry]:
                 rest = strip_dates(ln.text).strip(" ,;:|-")
                 rest = re.sub(r"(?i)^(graduated|expected|completed|class of)\s*", "", rest)
                 header = [*pending, rest] if rest else list(pending)
-                entries.append(_Entry(header=header, end=dates[-1], has_dates=True))
+                entries.append(_Entry(header=header, end=dates[-1], has_dates=True, date_line=rest))
                 pending = []
+                just_closed = True
                 continue
+        if (
+            just_closed
+            and not pending
+            and wants is not None
+            and entries
+            and wants(entries[-1], ln.text)
+        ):
+            entries[-1].header.append(ln.text)
+            just_closed = False
+            continue
+        just_closed = False
         pending.append(ln.text)
     if pending and entries and not entries[-1].header:
         entries[-1].header = pending
@@ -355,12 +407,18 @@ def _entries(lines: list[Line], allow_single_date: bool) -> list[_Entry]:
 def _extract_work(lines: list[Line], conf: dict[str, float]) -> list[WorkItem]:
     items: list[WorkItem] = []
     prev_company: str | None = None
-    for e in _entries(lines, allow_single_date=False):
+    for e in _entries(lines, allow_single_date=False, wants=_work_wants):
         toks = [t for h in e.header for t in _tokens(h, "work")]
         title = next((v for k, v in toks if k == "title"), None)
         company = next((v for k, v in toks if k == "org"), None)
         location = next((v for k, v in toks if k == "geo"), None)
         unknown = [v for k, v in toks if k == "unknown"]
+        if title is None and unknown and len(e.header) > 1 and e.date_line:
+            # "Company" line, then "Title, dates": the title shares the date line.
+            dl = [v for k, v in _tokens(e.date_line, "work") if k == "unknown"]
+            if dl and dl[0] in unknown:
+                title = dl[0]
+                unknown.remove(dl[0])
         if title is None and unknown:
             title = unknown.pop(0)
         if company is None and unknown:
@@ -387,9 +445,35 @@ def _extract_work(lines: list[Line], conf: dict[str, float]) -> list[WorkItem]:
     return items
 
 
+def _kinds(text: str, mode: Literal["work", "edu"]) -> set[str]:
+    return {k for k, _ in _tokens(text, mode)}
+
+
+def _work_wants(entry: _Entry, line: str) -> bool:
+    have = {k for h in entry.header for k, _ in _tokens(h, "work")}
+    got = _kinds(line, "work")
+    return (
+        not have & {"org", "unknown"}
+        and "title" in have
+        and "title" not in got
+        and bool(got & {"org", "unknown"})
+    )
+
+
+def _edu_wants(entry: _Entry, line: str) -> bool:
+    have = {k for h in entry.header for k, _ in _tokens(h, "edu")}
+    got = _kinds(line, "edu")
+    return (
+        not have & {"inst", "unknown"}
+        and "degree" in have
+        and "degree" not in got
+        and bool(got & {"inst", "unknown"})
+    )
+
+
 def _extract_education(lines: list[Line], conf: dict[str, float]) -> list[EducationItem]:
     items: list[EducationItem] = []
-    for e in _entries(lines, allow_single_date=True):
+    for e in _entries(lines, allow_single_date=True, wants=_edu_wants):
         toks = [t for h in e.header for t in _tokens(h, "edu")]
         degree = next((v for k, v in toks if k == "degree"), None)
         inst = next((v for k, v in toks if k == "inst"), None)

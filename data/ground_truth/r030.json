@@ -1,0 +1,71 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "noura.alqahtani@example.com",
+    "linkedin": null,
+    "location": "Al Rawdah, Jeddah, Saudi Arabia",
+    "phone": "+966555701613",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "MSc Data Analytics",
+      "end_iso": "2014-06",
+      "institution": "Imperial College London",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2010-09"
+    },
+    {
+      "degree": "Higher Diploma in Electrical Engineering",
+      "end_iso": "2010-06",
+      "institution": "University of Toronto",
+      "location": "Riyadh, Saudi Arabia",
+      "start_iso": "2006-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Noura Al-Qahtani",
+  "projects": [],
+  "skills": [
+    "Arabic Legal Translation",
+    "Corporate Law",
+    "Contract Drafting"
+  ],
+  "summary": "Senior Legal Counsel with 3 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Advised on DIFC regulatory filings.",
+        "Drafted 200 commercial contracts."
+      ],
+      "company": "Cedar Bank",
+      "end_iso": null,
+      "location": "Riyadh, Saudi Arabia",
+      "start_iso": "2022-10",
+      "title": "Senior Legal Counsel"
+    },
+    {
+      "bullets": [
+        "Advised on DIFC regulatory filings."
+      ],
+      "company": "Cedar Bank",
+      "end_iso": "2021-07",
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2018-03",
+      "title": "Legal Counsel"
+    },
+    {
+      "bullets": [
+        "Advised on DIFC regulatory filings."
+      ],
+      "company": "Jasmine Retail Group",
+      "end_iso": "2018-02",
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2016-06",
+      "title": "Paralegal"
+    }
+  ]
+}

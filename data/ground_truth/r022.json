@@ -1,0 +1,55 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "kiran.nair@example.com",
+    "linkedin": null,
+    "location": "Koramangala, Bengaluru, India",
+    "phone": "+919868777776",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Arts in English Literature",
+      "end_iso": "2019-06",
+      "institution": "INSEAD",
+      "location": "Pune, India",
+      "start_iso": "2015-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Hindi"
+  ],
+  "name": "Kiran Nair",
+  "projects": [],
+  "skills": [
+    "Curriculum Design",
+    "Classroom Management",
+    "Google Classroom",
+    "IGCSE"
+  ],
+  "summary": "Head of Department with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Raised A-level pass rate to 94%.",
+        "Mentored 5 new teachers."
+      ],
+      "company": "Qamar Software",
+      "end_iso": "2026-11",
+      "location": "Pune, India",
+      "start_iso": "2023-11",
+      "title": "Head of Department"
+    },
+    {
+      "bullets": [
+        "Raised A-level pass rate to 94%."
+      ],
+      "company": "Dune Capital",
+      "end_iso": "2023-09",
+      "location": "Bengaluru, India",
+      "start_iso": "2020-05",
+      "title": "Mathematics Teacher"
+    }
+  ]
+}

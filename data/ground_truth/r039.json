@@ -1,0 +1,62 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "angelica.reyesbautista@example.com",
+    "linkedin": null,
+    "location": "Makati, Metro Manila, Philippines",
+    "phone": "+639173817091",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Higher Diploma in Electrical Engineering",
+      "end_iso": "2020-06",
+      "institution": "American University of Beirut",
+      "location": "Manila, Philippines",
+      "start_iso": "2016-09"
+    },
+    {
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "end_iso": "2016-06",
+      "institution": "University of Toronto",
+      "location": "Manila, Philippines",
+      "start_iso": "2012-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Filipino"
+  ],
+  "name": "Angelica Reyes-Bautista",
+  "projects": [],
+  "skills": [
+    "Customer Service",
+    "Scheduling",
+    "Cash Handling",
+    "Inventory"
+  ],
+  "summary": "Store Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Raised store NPS from 41 to 63."
+      ],
+      "company": "Wadi Telecom",
+      "end_iso": "2026-11",
+      "location": "Manila, Philippines",
+      "start_iso": "2024-06",
+      "title": "Store Manager"
+    },
+    {
+      "bullets": [
+        "Ran a team of 9 across two shifts.",
+        "Raised store NPS from 41 to 63."
+      ],
+      "company": "Gulf Horizon Contracting LLC",
+      "end_iso": "2024-05",
+      "location": "Manila, Philippines",
+      "start_iso": "2020-08",
+      "title": "Shift Supervisor"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "liam.obrien@example.com",
+    "linkedin": null,
+    "location": "Leeds, United Kingdom",
+    "phone": "+447700900264",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "MSc Data Analytics",
+      "end_iso": "2019-06",
+      "institution": "Higher Colleges of Technology",
+      "location": "Manchester, UK",
+      "start_iso": "2015-09"
+    }
+  ],
+  "languages": [
+    "English"
+  ],
+  "name": "Liam O'Brien",
+  "projects": [],
+  "skills": [
+    "VAT Compliance",
+    "Excel",
+    "Oracle Financials",
+    "Budgeting"
+  ],
+  "summary": "Finance Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Closed monthly books three days faster."
+      ],
+      "company": "Riverside Clinic",
+      "end_iso": null,
+      "location": "Manchester, UK",
+      "start_iso": "2023-01",
+      "title": "Finance Manager"
+    },
+    {
+      "bullets": [
+        "Prepared VAT returns for 4 entities.",
+        "Closed monthly books three days faster."
+      ],
+      "company": "Saffron Foods Group",
+      "end_iso": "2022-12",
+      "location": "Manchester, UK",
+      "start_iso": "2020-03",
+      "title": "Senior Accountant"
+    }
+  ]
+}

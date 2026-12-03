@@ -1,0 +1,51 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "lucas.moreau@example.com",
+    "linkedin": null,
+    "location": "Al Nahda, Sharjah, UAE",
+    "phone": "+971506267558",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Arts in Education",
+      "end_iso": "2022-06",
+      "institution": "Zayed University",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2018-09"
+    },
+    {
+      "degree": "Bachelor of Arts in English Literature",
+      "end_iso": "2018-06",
+      "institution": "American University of Beirut",
+      "location": "Sharjah, UAE",
+      "start_iso": "2016-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Lucas Moreau",
+  "projects": [],
+  "skills": [
+    "Infection Control",
+    "Patient Care",
+    "Cerner",
+    "BLS"
+  ],
+  "summary": "Nurse Manager with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Trained 12 new nurses."
+      ],
+      "company": "Wadi Telecom",
+      "end_iso": "2026-11",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2023-02",
+      "title": "Nurse Manager"
+    }
+  ]
+}

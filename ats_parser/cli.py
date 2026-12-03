@@ -229,3 +229,32 @@ def preview(
         }
 
     emit(run_or_fail(go, as_json), as_json)
+
+
+@app.command()
+def benchmark(
+    backend: str = typer.Option(
+        "heuristic,tika,pyresparser", "--backend", "-b", help="Comma list of backends to benchmark."
+    ),
+    out: Path = typer.Option(Path("report.json"), "--out", "-o", help="Report path."),
+    as_json: bool = JsonOpt,
+) -> None:
+    """Run the corpus benchmark and the accuracy gate. Exits 1 if the gate fails.
+
+    Example: ``ats-parser benchmark -o report.json --json``.
+    """
+    from ats_parser.benchmark import run_benchmark
+    from ats_parser.service import canonical_json, resolve_backends
+
+    report = run_or_fail(lambda: run_benchmark(resolve_backends(backend)), as_json)
+    out.write_text(canonical_json(report), encoding="utf-8")
+    summary = {
+        "report": str(out),
+        "backends": {b: s["summary"] for b, s in report["backends"].items()},
+        "linter_detection_rate": report["linter"]["detection_rate"],
+        "determinism": report["determinism"],
+        "gate": report["gate"],
+    }
+    emit(summary, as_json)
+    if not report["gate"]["passed"]:
+        raise typer.Exit(code=1)

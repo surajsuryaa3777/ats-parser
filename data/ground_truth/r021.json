@@ -1,0 +1,54 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "mariam.haddad@example.com",
+    "linkedin": null,
+    "location": "Hamra, Beirut, Lebanon",
+    "phone": "+9613582210",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "MSc Data Analytics",
+      "end_iso": "2021-06",
+      "institution": "Lahore University of Management Sciences",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2017-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "name": "Mariam Haddad",
+  "projects": [],
+  "skills": [
+    "Python",
+    "SQL",
+    "dbt"
+  ],
+  "summary": "Analytics Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Built executive dashboards used weekly."
+      ],
+      "company": "Cedar Bank",
+      "end_iso": null,
+      "location": "Beirut, Lebanon",
+      "start_iso": "2025-09",
+      "title": "Analytics Manager"
+    },
+    {
+      "bullets": [
+        "Built executive dashboards used weekly."
+      ],
+      "company": "Zenith Pharma Holdings",
+      "end_iso": "2025-08",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2022-11",
+      "title": "Business Intelligence Developer"
+    }
+  ]
+}

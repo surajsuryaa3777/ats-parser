@@ -1,0 +1,61 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2015-02",
+      "issuer": "IMA",
+      "name": "Certified Management Accountant"
+    }
+  ],
+  "contact": {
+    "email": "emily.carter@example.com",
+    "linkedin": null,
+    "location": "Al Nahda, Sharjah, UAE",
+    "phone": "+971506162367",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "BSc Computer Science",
+      "end_iso": "2018-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2014-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Emily Carter",
+  "projects": [],
+  "skills": [
+    "Meta Ads",
+    "Salesforce Marketing Cloud",
+    "Google Ads",
+    "Content Strategy"
+  ],
+  "summary": "Head of Marketing with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Lowered cost per lead by 28%."
+      ],
+      "company": "Sandstone Ventures",
+      "end_iso": null,
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2022-12",
+      "title": "Head of Marketing"
+    },
+    {
+      "bullets": [
+        "Launched campaigns in 6 GCC markets.",
+        "Lowered cost per lead by 28%."
+      ],
+      "company": "Zenith Pharma Holdings",
+      "end_iso": "2022-11",
+      "location": "Dubai, UAE",
+      "start_iso": "2019-03",
+      "title": "Marketing Executive"
+    }
+  ]
+}

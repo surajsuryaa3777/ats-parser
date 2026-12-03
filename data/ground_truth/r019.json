@@ -1,0 +1,51 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "jose.santos@example.com",
+    "linkedin": null,
+    "location": "Makati, Metro Manila, Philippines",
+    "phone": "+639172662142",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "BSc Computer Science",
+      "end_iso": "2022-06",
+      "institution": "Ateneo de Manila University",
+      "location": "Manila, Philippines",
+      "start_iso": "2018-09"
+    },
+    {
+      "degree": "Bachelor of Science in Nursing",
+      "end_iso": "2018-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Manila, Philippines",
+      "start_iso": "2014-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Filipino"
+  ],
+  "name": "Jose Santos",
+  "projects": [],
+  "skills": [
+    "Google Ads",
+    "Content Strategy",
+    "Salesforce Marketing Cloud"
+  ],
+  "summary": "Head of Marketing with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Launched campaigns in 6 GCC markets.",
+        "Lowered cost per lead by 28%."
+      ],
+      "company": "Pinnacle Advisory Ltd",
+      "end_iso": null,
+      "location": "Manila, Philippines",
+      "start_iso": "2022-12",
+      "title": "Head of Marketing"
+    }
+  ]
+}

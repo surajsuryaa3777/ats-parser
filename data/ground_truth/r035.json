@@ -1,0 +1,55 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "aisha.alshammari@example.com",
+    "linkedin": null,
+    "location": "Abdoun, Amman, Jordan",
+    "phone": "+962797401851",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Higher Diploma in Electrical Engineering",
+      "end_iso": "2022-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Amman, Jordan",
+      "start_iso": "2018-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Aisha Al-Shammari",
+  "projects": [],
+  "skills": [
+    "Emiratisation",
+    "Employee Relations",
+    "Payroll",
+    "Recruitment"
+  ],
+  "summary": "HR Business Partner with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Hired 120 staff for a new branch.",
+        "Rolled out an HRIS to 900 employees."
+      ],
+      "company": "Sandstone Ventures",
+      "end_iso": "2026-11",
+      "location": "Amman, Jordan",
+      "start_iso": "2025-08",
+      "title": "HR Business Partner"
+    },
+    {
+      "bullets": [
+        "Hired 120 staff for a new branch."
+      ],
+      "company": "Jasmine Retail Group",
+      "end_iso": "2024-12",
+      "location": "Amman, Jordan",
+      "start_iso": "2023-09",
+      "title": "HR Generalist"
+    }
+  ]
+}

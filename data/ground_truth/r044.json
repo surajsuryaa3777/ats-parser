@@ -1,0 +1,61 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2015-05",
+      "issuer": "CIPD",
+      "name": "CIPD Level 5"
+    }
+  ],
+  "contact": {
+    "email": "jose.santos@example.com",
+    "linkedin": null,
+    "location": "Makati, Metro Manila, Philippines",
+    "phone": "+639173434241",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Higher Diploma in Electrical Engineering",
+      "end_iso": "2019-06",
+      "institution": "London School of Economics",
+      "location": "Manila, Philippines",
+      "start_iso": "2015-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Filipino"
+  ],
+  "name": "Jose Santos",
+  "projects": [],
+  "skills": [
+    "Electrical Installation",
+    "HVAC",
+    "Preventive Maintenance",
+    "PLC"
+  ],
+  "summary": "Maintenance Supervisor with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Reduced downtime by 15%.",
+        "Maintained power systems for a 300-room hotel."
+      ],
+      "company": "Jasmine Retail Group",
+      "end_iso": null,
+      "location": "Manila, Philippines",
+      "start_iso": "2024-01",
+      "title": "Maintenance Supervisor"
+    },
+    {
+      "bullets": [
+        "Maintained power systems for a 300-room hotel."
+      ],
+      "company": "Saffron Foods Group",
+      "end_iso": "2023-12",
+      "location": "Manila, Philippines",
+      "start_iso": "2020-04",
+      "title": "Lead Electrician"
+    }
+  ]
+}

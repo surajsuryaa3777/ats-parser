@@ -1,0 +1,51 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "lucas.moreau@example.com",
+    "linkedin": null,
+    "location": "Boston, MA, USA",
+    "phone": "+13035550114",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Business Administration",
+      "end_iso": "2021-06",
+      "institution": "American University of Beirut",
+      "location": "Seattle, WA",
+      "start_iso": "2017-09"
+    },
+    {
+      "degree": "LLB Law",
+      "end_iso": "2017-06",
+      "institution": "American University of Beirut",
+      "location": "Boston, MA",
+      "start_iso": "2015-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "name": "Lucas Moreau",
+  "projects": [],
+  "skills": [
+    "Docker",
+    "Kafka",
+    "Java"
+  ],
+  "summary": "Engineering Manager with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Cut CI time from 40 to 12 minutes.",
+        "Built a payments service handling 1M transactions a day."
+      ],
+      "company": "Palmgrove Hotels",
+      "end_iso": null,
+      "location": "Boston, MA",
+      "start_iso": "2023-06",
+      "title": "Engineering Manager"
+    }
+  ]
+}

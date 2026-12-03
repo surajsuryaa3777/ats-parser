@@ -1,0 +1,61 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "hannah.schmidt@example.com",
+    "linkedin": null,
+    "location": "Leeds, United Kingdom",
+    "phone": "+447700900837",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "MSc Data Analytics",
+      "end_iso": "2022-06",
+      "institution": "Heriot-Watt University",
+      "location": "London, UK",
+      "start_iso": "2018-09"
+    },
+    {
+      "degree": "LLB Law",
+      "end_iso": "2018-06",
+      "institution": "Qatar University",
+      "location": "London, UK",
+      "start_iso": "2014-09"
+    }
+  ],
+  "languages": [
+    "English"
+  ],
+  "name": "Hannah Schmidt",
+  "projects": [],
+  "skills": [
+    "Power BI",
+    "dbt",
+    "Snowflake",
+    "Python",
+    "SQL"
+  ],
+  "summary": "Analytics Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Built executive dashboards used weekly."
+      ],
+      "company": "Dune Capital",
+      "end_iso": "2026-11",
+      "location": "London, UK",
+      "start_iso": "2024-02",
+      "title": "Analytics Manager"
+    },
+    {
+      "bullets": [
+        "Automated 30 manual reports."
+      ],
+      "company": "Wadi Telecom",
+      "end_iso": "2024-01",
+      "location": "Manchester, UK",
+      "start_iso": "2022-11",
+      "title": "Business Intelligence Developer"
+    }
+  ]
+}

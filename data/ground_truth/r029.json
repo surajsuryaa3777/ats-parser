@@ -1,0 +1,55 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "angelica.reyesbautista@example.com",
+    "linkedin": null,
+    "location": "Al Olaya, Riyadh, Saudi Arabia",
+    "phone": "+966551410189",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Nursing",
+      "end_iso": "2017-06",
+      "institution": "Qatar University",
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2013-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Angelica Reyes-Bautista",
+  "projects": [],
+  "skills": [
+    "Arabic",
+    "French",
+    "Customer Service",
+    "Safety Procedures"
+  ],
+  "summary": "Cabin Crew Purser with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Completed annual safety recertification."
+      ],
+      "company": "Sahara Energy Services",
+      "end_iso": null,
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2023-05",
+      "title": "Cabin Crew Purser"
+    },
+    {
+      "bullets": [
+        "Completed annual safety recertification.",
+        "Led cabin service on long-haul routes."
+      ],
+      "company": "Jasmine Retail Group",
+      "end_iso": "2022-02",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2018-05",
+      "title": "Senior Flight Attendant"
+    }
+  ]
+}

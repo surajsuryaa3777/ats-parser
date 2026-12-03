@@ -1,0 +1,72 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2022-03",
+      "issuer": "CIPD",
+      "name": "CIPD Level 5"
+    }
+  ],
+  "contact": {
+    "email": "majid.bin.mariam.nasser@example.com",
+    "linkedin": null,
+    "location": "Hamra, Beirut, Lebanon",
+    "phone": "+9613165178",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Diploma in Hospitality Management",
+      "end_iso": "2017-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2013-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "name": "Majid bin Mariam Nasser",
+  "projects": [],
+  "skills": [
+    "Meta Ads",
+    "Content Strategy",
+    "Google Ads"
+  ],
+  "summary": "Head of Marketing with 3 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Launched campaigns in 6 GCC markets.",
+        "Lowered cost per lead by 28%."
+      ],
+      "company": "Palmgrove Hotels",
+      "end_iso": "2026-11",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2023-08",
+      "title": "Head of Marketing"
+    },
+    {
+      "bullets": [
+        "Launched campaigns in 6 GCC markets."
+      ],
+      "company": "Jasmine Retail Group",
+      "end_iso": "2023-07",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2020-06",
+      "title": "Marketing Executive"
+    },
+    {
+      "bullets": [
+        "Lowered cost per lead by 28%.",
+        "Launched campaigns in 6 GCC markets."
+      ],
+      "company": "Crescent Health Hospital",
+      "end_iso": "2020-05",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2019-01",
+      "title": "Marketing Coordinator"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2015-02",
+      "issuer": "PMI",
+      "name": "PMP"
+    }
+  ],
+  "contact": {
+    "email": "maria.clara.dela.cruz@example.com",
+    "linkedin": null,
+    "location": "PO Box 3110, Al Khobar, Saudi Arabia",
+    "phone": "+966558540643",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Business Administration",
+      "end_iso": "2017-06",
+      "institution": "Ateneo de Manila University",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2013-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Maria Clara Dela Cruz",
+  "projects": [],
+  "skills": [
+    "PostgreSQL",
+    "Kafka",
+    "Java",
+    "React"
+  ],
+  "summary": "Engineering Manager with 3 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Built a payments service handling 1M transactions a day."
+      ],
+      "company": "Bluewave Retail",
+      "end_iso": null,
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2025-07",
+      "title": "Engineering Manager"
+    },
+    {
+      "bullets": [
+        "Built a payments service handling 1M transactions a day.",
+        "Cut CI time from 40 to 12 minutes."
+      ],
+      "company": "Bluewave Retail",
+      "end_iso": "2025-06",
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2021-09",
+      "title": "Senior Software Engineer"
+    },
+    {
+      "bullets": [
+        "Built a payments service handling 1M transactions a day.",
+        "Cut CI time from 40 to 12 minutes."
+      ],
+      "company": "Lighthouse Learning Academy",
+      "end_iso": "2021-07",
+      "location": "Riyadh, Saudi Arabia",
+      "start_iso": "2018-01",
+      "title": "Software Engineer"
+    }
+  ]
+}
