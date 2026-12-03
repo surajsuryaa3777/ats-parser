@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume ATS Checker</title>
+<style>
+:root{--ink:#1d2433;--muted:#5b6478;--line:#dde2ea;--soft:#f5f7fb;--blue:#2f5fd0;--green:#1f7a4d;--red:#b3261e;--amber:#8a5a00}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;color:var(--ink);background:#fff;line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:19px;margin:32px 0 10px}
+h3{font-size:15px;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:20px;background:#fff}
+.drop{border:2px dashed #b9c3d6;border-radius:10px;padding:28px;text-align:center;cursor:pointer;background:var(--soft)}
+.drop.over{border-color:var(--blue);background:#eef3ff}
+.drop b{display:block;font-size:17px;margin-bottom:4px}
+.row{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+select{font-size:15px;padding:8px 10px;border:1px solid #b9c3d6;border-radius:8px;min-width:220px;background:#fff}
+button{font-size:15px;padding:10px 18px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;font-weight:600}
+button.secondary{background:#fff;color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.note{background:var(--soft);border-left:4px solid var(--blue);padding:10px 14px;font-size:14px;border-radius:4px}
+.warn{background:#fff7e6;border-left-color:#d99100}
+.err{background:#fdeeee;border-left-color:var(--red)}
+.cards{display:flex;gap:14px;flex-wrap:wrap}
+.card{flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .big{font-size:28px;font-weight:700}
+.card.after{border-color:#9cd3b5;background:#f2fbf6}
+.finding{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.tag.ok{background:#e3f4ea;color:var(--green)}
+.tag.todo{background:#fdeeee;color:var(--red)}
+.fix{color:var(--muted);font-size:14px;margin-top:3px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+td.s{width:34px;text-align:center}
+tr.missing td{background:#fdf3f3}tr.unsure td{background:#fffaf0}
+.none{color:#98a0b0;font-style:italic}
+.doc{border:1px solid var(--line);border-radius:10px;padding:22px 26px;font-family:Arial,sans-serif;font-size:14px}
+.doc .nm{font-size:20px;font-weight:700}
+.doc h4{font-size:13px;letter-spacing:.06em;border-bottom:1px solid var(--line);padding-bottom:3px;margin:16px 0 6px}
+.doc ul{margin:4px 0 8px 18px;padding:0}
+.muted{color:var(--muted)}
+.dl{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.hidden{display:none}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #c9d4ee;border-top-color:var(--blue);border-radius:50%;animation:r 1s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Resume ATS Checker</h1>
+  <p class="sub">See what an applicant tracking system (ATS) can read from your resume, and download a cleaner version formatted for the system you are applying through.</p>
+
+  <section class="panel" id="form">
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a resume file">
+      <b id="dropTitle">Drop your resume here, or click to choose it</b>
+      <span class="muted" id="dropSub">PDF, Word (.docx) or text file, up to 10 MB</span>
+    </div>
+    <input type="file" id="file" accept=".pdf,.docx,.txt" class="hidden">
+    <div class="row">
+      <div>
+        <label for="profile">Where are you applying?</label>
+        <select id="profile"><option>Loading…</option></select>
+      </div>
+      <button id="go" disabled>Check my resume</button>
+    </div>
+    <p class="muted" style="font-size:13px;margin:14px 0 0">Private: this runs only on your computer. Your resume is not sent anywhere and is not saved.</p>
+  </section>
+
+  <p id="busy" class="note hidden"><span class="spin"></span>Reading your resume… this can take up to a minute.</p>
+  <p id="error" class="note err hidden"></p>
+
+  <section id="results" class="hidden">
+    <h2>Results for <span id="rSource"></span> <span class="muted" style="font-weight:400">· <span id="rProfile"></span></span></h2>
+    <div class="cards">
+      <div class="card">
+        <div class="muted">Your resume as it is</div>
+        <div class="big" id="beforeNum"></div>
+        <div id="beforeFind"></div>
+      </div>
+      <div class="card after">
+        <div class="muted">Corrected version</div>
+        <div class="big" id="afterNum"></div>
+        <div id="afterFind"></div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:13px" id="disclaimer"></p>
+
+    <h2>Download the corrected version</h2>
+    <p id="todoBanner" class="note err hidden"><b>Some problems need you.</b> Fix the items marked “You need to fix this” below in your own resume, then check it again. Otherwise the corrected file may be missing details or have them in the wrong place.</p>
+    <div class="note warn">
+      The corrected version is rebuilt from what was read below. It changes the layout, fonts, dates and section headings only. It never adds, invents or rewrites your words.
+      <b>Please read “What will be in the corrected file” before you send it</b>: anything missing there is missing from the file too.
+      <span id="leftOut"></span>
+    </div>
+    <div class="dl">
+      <button id="dlDocx">Download Word (.docx)</button>
+      <button id="dlPdf" class="secondary">Download PDF</button>
+      <button id="again" class="secondary">Check another resume</button>
+    </div>
+    <p class="muted hidden" id="pdfNote" style="font-size:13px">PDF needs LibreOffice, which is not installed on this computer. The Word file works everywhere; you can also open it in Word or Pages and save it as PDF.</p>
+
+    <h2>Formatting problems found</h2>
+    <div id="findings"></div>
+
+    <h2>What the ATS could read</h2>
+    <p class="muted" style="font-size:14px">✅ found · ⚠️ found, but the reader was unsure · ❌ not found</p>
+    <table id="fields"><thead><tr><th></th><th>Detail</th><th>What was read</th></tr></thead><tbody></tbody></table>
+
+    <h2>What will be in the corrected file</h2>
+    <div class="doc" id="doc"></div>
+  </section>
+</main>
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const fileInput = $("file"), drop = $("drop"), go = $("go"), sel = $("profile");
+  let chosen = null, last = null;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function show(el, on){el.classList.toggle("hidden", !on);}
+  function fail(msg){$("error").textContent = msg; show($("error"), true);}
+  const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function d(iso){if(!iso)return ""; const [y,m]=iso.split("-"); return MONTHS[+m-1]+" "+y;}
+  function range(a,b,current){const s=d(a), e=b?d(b):(current&&a?"Present":""); return [s,e].filter(Boolean).join(" – ");}
+
+  async function errText(res){
+    try{const j=await res.json(); return typeof j.detail==="string"?j.detail:JSON.stringify(j.detail);}catch(e){return res.statusText;}
+  }
+
+  fetch("ui/options").then(r=>r.json()).then(o=>{
+    sel.innerHTML = o.profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+    const saved = localStorage.getItem("atsProfile");
+    if(saved && o.profiles.some(p=>p.id===saved)) sel.value = saved;
+  }).catch(()=>fail("Could not reach the checker. Close this tab and start it again."));
+  sel.addEventListener("change", ()=>localStorage.setItem("atsProfile", sel.value));
+
+  function pick(f){
+    if(!f) return;
+    if(!/\.(pdf|docx|txt)$/i.test(f.name)){fail("Please choose a PDF, Word (.docx) or text file. Older .doc files: open in Word and save as .docx first."); return;}
+    chosen=f; show($("error"),false);
+    $("dropTitle").textContent=f.name; $("dropSub").textContent="Click to choose a different file";
+    go.disabled=false;
+  }
+  drop.addEventListener("click", ()=>fileInput.click());
+  drop.addEventListener("keydown", e=>{if(e.key==="Enter"||e.key===" ")fileInput.click();});
+  fileInput.addEventListener("change", ()=>pick(fileInput.files[0]));
+  drop.addEventListener("dragover", e=>{e.preventDefault(); drop.classList.add("over");});
+  drop.addEventListener("dragleave", ()=>drop.classList.remove("over"));
+  drop.addEventListener("drop", e=>{e.preventDefault(); drop.classList.remove("over"); pick(e.dataTransfer.files[0]);});
+
+  go.addEventListener("click", async ()=>{
+    if(!chosen) return;
+    show($("error"),false); show($("results"),false); show($("busy"),true); go.disabled=true;
+    const fd=new FormData(); fd.append("file", chosen); fd.append("profile", sel.value);
+    try{
+      const res=await fetch("check",{method:"POST",body:fd});
+      if(!res.ok) throw new Error(await errText(res));
+      last=await res.json(); render(last);
+    }catch(e){fail("Sorry, this file could not be read. "+e.message);}
+    finally{show($("busy"),false); go.disabled=false;}
+  });
+
+  function count(s){return `${s.fields_ok} of ${s.fields_total} details read`;}
+  function probs(s){const n=s.findings.length; return n?`${n} formatting problem${n>1?"s":""}`:"No formatting problems";}
+
+  function render(r){
+    $("rSource").textContent=r.source; $("rProfile").textContent=r.profile.name;
+    $("beforeNum").textContent=count(r.before); $("beforeFind").textContent=probs(r.before);
+    $("afterNum").textContent=count(r.after); $("afterFind").textContent=probs(r.after);
+    $("disclaimer").textContent=r.disclaimer+" Counts come from the parser built into this tool.";
+    $("leftOut").textContent = r.left_out.length ? ` Not included in the corrected file: ${r.left_out.join(", ")}.` : "";
+    $("dlPdf").disabled=!r.pdf_available; show($("pdfNote"), !r.pdf_available);
+
+    const f=r.before.findings;
+    $("findings").innerHTML = f.length ? f.map(x=>`<div class="finding"><b>${esc(x.problem)}</b>
+      <span class="tag ${x.fixed?"ok":"todo"}">${x.fixed?"Fixed in corrected version":"You need to fix this"}</span>
+      ${x.details.length?`<div class="fix">Found: ${x.details.map(esc).join("; ")}</div>`:""}
+      <div class="fix">${esc(x.fix)}</div></div>`).join("") : `<p class="note">No formatting problems found.</p>`;
+    const before = new Set(f.map(x=>x.rule_id));
+    const extra = r.after.findings.filter(x=>!before.has(x.rule_id));
+    if(extra.length) $("findings").innerHTML += `<h3>New in the corrected version</h3>` + extra.map(x=>`<div class="finding"><b>${esc(x.problem)}</b>
+      <span class="tag todo">You need to fix this</span><div class="fix">${esc(x.fix)}</div></div>`).join("");
+    show($("todoBanner"), f.some(x=>!x.fixed) || extra.length>0);
+
+    const icon={found:"✅",unsure:"⚠️",missing:"❌"};
+    $("fields").querySelector("tbody").innerHTML = r.before.fields.map(x=>{
+      let v = x.key==="skills_present" ? (r.resume.skills||[]).join(", ") : x.value;
+      if(v && /\.(start|end)$/.test(x.key)) v = v==="present" ? "Present" : (/^\d{4}-\d{2}$/.test(v) ? d(v) : v);
+      return `<tr class="${x.status}"><td class="s">${icon[x.status]}</td><td>${esc(x.label)}</td><td>${v?esc(v):'<span class="none">not found</span>'}</td></tr>`;
+    }).join("");
+
+    $("doc").innerHTML = docHtml(r.resume);
+    show($("results"),true);
+    $("results").scrollIntoView({behavior:"smooth"});
+  }
+
+  function docHtml(r){
+    const c=r.contact||{}, out=[];
+    out.push(`<div class="nm">${r.name?esc(r.name):'<span class="none">(no name found)</span>'}</div>`);
+    const contact=[c.email,c.phone,c.location,c.linkedin,c.url].filter(Boolean).map(esc).join(" | ");
+    out.push(`<div>${contact||'<span class="none">(no contact details found)</span>'}</div>`);
+    if(r.summary) out.push(`<h4>SUMMARY</h4><div>${esc(r.summary)}</div>`);
+    if(r.work.length){
+      out.push("<h4>WORK EXPERIENCE</h4>");
+      r.work.forEach(w=>{
+        out.push(`<div><b>${esc(w.title||"")}</b>${w.company?", "+esc(w.company):""}${w.location?", "+esc(w.location):""} <span class="muted">${esc(range(w.start_iso,w.end_iso,true))}</span></div>`);
+        if(w.bullets.length) out.push("<ul>"+w.bullets.map(b=>`<li>${esc(b)}</li>`).join("")+"</ul>");
+      });
+    }
+    if(r.education.length){
+      out.push("<h4>EDUCATION</h4>");
+      r.education.forEach(e=>out.push(`<div><b>${esc(e.degree||"")}</b>${e.institution?", "+esc(e.institution):""} <span class="muted">${esc(range(e.start_iso,e.end_iso,false))}</span></div>`));
+    }
+    if(r.skills.length) out.push(`<h4>SKILLS</h4><div>${r.skills.map(esc).join(", ")}</div>`);
+    if(r.certifications.length) out.push("<h4>CERTIFICATIONS</h4><ul>"+r.certifications.map(x=>`<li>${esc(x.name)}${x.issuer?", "+esc(x.issuer):""}</li>`).join("")+"</ul>");
+    if(r.languages.length) out.push(`<h4>LANGUAGES</h4><div>${r.languages.map(esc).join(", ")}</div>`);
+    out.push(`<p class="muted" style="font-size:12px;margin-top:18px">Preview of the content only. Fonts, heading names and date style follow the ${esc(last?last.profile.name:"")} format in the downloaded file.</p>`);
+    return out.join("");
+  }
+
+  async function download(format){
+    if(!last) return;
+    const btn = format==="pdf"?$("dlPdf"):$("dlDocx"); const label=btn.textContent;
+    btn.disabled=true; btn.textContent="Preparing…";
+    const fd=new FormData();
+    fd.append("resume", JSON.stringify(last.resume));
+    fd.append("profile", last.profile.id); fd.append("format", format);
+    fd.append("filename", last.source.replace(/\.[^.]+$/,"")+"-ATS");
+    try{
+      const res=await fetch("export",{method:"POST",body:fd});
+      if(!res.ok) throw new Error(await errText(res));
+      const blob=await res.blob();
+      const m=/filename="?([^";]+)"?/.exec(res.headers.get("Content-Disposition")||"");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+      a.download=m?m[1]:`resume.${format}`; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    }catch(e){fail("The download did not work. "+e.message);}
+    finally{btn.disabled = format==="pdf" ? !last.pdf_available : false; btn.textContent=label;}
+  }
+  $("dlDocx").addEventListener("click", ()=>download("docx"));
+  $("dlPdf").addEventListener("click", ()=>download("pdf"));
+  $("again").addEventListener("click", ()=>{show($("results"),false); window.scrollTo({top:0,behavior:"smooth"});});
+})();
+</script>
+</body>
+</html>

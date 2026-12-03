@@ -8,6 +8,24 @@ Results are reported as **verified field-level compatibility**: field counts suc
 "11/12 fields parsed", never an "ATS score", and never a promise that a resume will pass any
 applicant tracking system. See [LEGAL.md](LEGAL.md).
 
+## Use it in your browser (no Terminal)
+
+On a Mac, double-click **`Start Resume Checker.command`** in this folder. It updates the app,
+starts it on your computer only (`127.0.0.1`, nothing is sent anywhere or saved), and opens
+<http://127.0.0.1:8765/> in your browser. There you:
+
+1. Drop in a resume (PDF, DOCX or TXT) and pick where you are applying (Workday, Taleo,
+   Greenhouse, iCIMS, LinkedIn, Bayt).
+2. See what the parser read, field by field, and each formatting problem in plain language,
+   marked either "Fixed in corrected version" or "You need to fix this".
+3. Download the corrected version: the profile-driven export (single column, standard
+   headings, one font, one date style). It is rebuilt only from what was read: it never adds,
+   invents or rewrites content. The page also re-reads the corrected file and shows its counts.
+
+Keep the Terminal window that opens; close it to stop. PDF download needs LibreOffice
+(`/Applications/LibreOffice.app` is picked up automatically); Word download always works.
+Without the launcher: `uv run uvicorn ats_parser.api.app:app --port 8765`.
+
 ## What it does
 
 | Command | What you get |
