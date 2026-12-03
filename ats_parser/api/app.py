@@ -1,9 +1,10 @@
 """FastAPI app.
 
-Endpoints: ``POST /parse``, ``POST /lint``, ``POST /diff``, ``POST /preview``,
+Endpoints: ``GET /`` (browser UI, see ``ats_parser.web``), ``POST /check`` (what the UI
+calls), ``POST /parse``, ``POST /lint``, ``POST /diff``, ``POST /preview``,
 ``POST /export``, ``GET /health``, ``GET /version``, plus ``GET``/``DELETE
 /resumes/{id}`` for results stored with ``store=true``. When ``API_KEY`` is set, every
-endpoint except ``/health`` requires a matching ``X-API-Key`` header.
+endpoint except ``/`` and ``/health`` requires a matching ``X-API-Key`` header.
 
 Run: ``uvicorn ats_parser.api.app:app``.
 
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import hmac
 import logging
+import re
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -38,6 +40,7 @@ from ats_parser.preview import build_preview, render_html
 from ats_parser.schema import Resume
 from ats_parser.service import diff_file, parse_file, resolve_backends
 from ats_parser.storage import ResumeStore
+from ats_parser.web import STATIC_DIR, check_file, pdf_available, profiles
 
 log = logging.getLogger(__name__)
 MAX_UPLOAD = 10 * 1024 * 1024
@@ -93,6 +96,12 @@ def _saved(upload: UploadFile) -> Iterator[Path]:
         yield path
 
 
+def _safe_stem(name: str) -> str:
+    """Download name without path parts or odd characters. ``_safe_stem("a/b c") == "b-c"``."""
+    stem = re.sub(r"[^A-Za-z0-9._]+|-+", "-", Path(name).name).strip("-.")
+    return stem[:80] or "resume"
+
+
 def _fail(exc: Exception) -> HTTPException:
     log.debug("request failed", exc_info=True)
     code = 415 if isinstance(exc, UnsupportedFormatError) else 422
@@ -103,6 +112,31 @@ def _fail(exc: Exception) -> HTTPException:
 def health() -> dict[str, str]:
     """Liveness probe. Example: ``{"status": "ok"}``."""
     return {"status": "ok"}
+
+
+@app.get("/", include_in_schema=False)
+def ui() -> FileResponse:
+    """Browser UI: upload, pick an ATS, see results, download the corrected file."""
+    return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
+
+
+@app.get("/ui/options", dependencies=[Auth])
+def ui_options() -> dict[str, Any]:
+    """Profiles for the picker and whether PDF export is available."""
+    return {"profiles": profiles(), "pdf_available": pdf_available()}
+
+
+@app.post("/check", dependencies=[Auth])
+def check(
+    file: Annotated[UploadFile, File()],
+    profile: Annotated[str, Form()] = "workday",
+) -> dict[str, Any]:
+    """Preview an upload, export it for ``profile``, and preview the export (nothing stored)."""
+    with _saved(file) as path:
+        try:
+            return check_file(path, profile)
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            raise _fail(exc) from exc
 
 
 @app.get("/version", dependencies=[Auth])
@@ -196,6 +230,7 @@ def export(
     resume: Annotated[str, Form()],
     profile: Annotated[str, Form()] = "workday",
     format: Annotated[str, Form()] = "docx",
+    filename: Annotated[str, Form()] = "resume",
 ) -> FileResponse:
     """Export resume JSON to an ATS-safe DOCX or PDF for a profile (content unchanged)."""
     from ats_parser.export import export_resume
@@ -217,7 +252,7 @@ def export(
     return FileResponse(
         path,
         media_type=media,
-        filename=f"resume.{profile}.{format}",
+        filename=f"{_safe_stem(filename)}.{profile}.{format}",
         background=BackgroundTask(tmp.cleanup),
     )
 
