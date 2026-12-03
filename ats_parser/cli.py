@@ -143,3 +143,53 @@ def lint(
     emit(payload, as_json)
     if report.violations:
         raise typer.Exit(code=1)
+
+
+@app.command()
+def export(
+    source: Path = typer.Argument(
+        ...,
+        exists=True,
+        dir_okay=False,
+        help="Resume JSON (schema) or a DOCX/PDF/TXT to re-lay-out.",
+    ),
+    profile: str = typer.Option("workday", "--profile", "-p", help="Export profile id."),
+    fmt: str = typer.Option("docx,pdf", "--format", "-f", help="docx, pdf or both."),
+    out: Path = typer.Option(Path("out"), "--out", "-o", help="Output directory."),
+    verify: bool = typer.Option(True, "--verify/--no-verify", help="Re-parse and diff."),
+    as_json: bool = JsonOpt,
+) -> None:
+    """Export an ATS-safe DOCX/PDF from a profile. Content is re-laid-out, never rewritten.
+
+    With ``--verify`` each output is re-parsed and diffed against the source; exits 1 if
+    any field fails to round-trip. Example: ``ats-parser export r001.json -p bayt --json``.
+    """
+    from ats_parser.diff import diff_resumes
+    from ats_parser.export import export_resume
+    from ats_parser.ingest import load_document
+    from ats_parser.linter import lint_document
+    from ats_parser.parsers.base import get_backend
+    from ats_parser.service import load_truth, parse_file
+
+    def go() -> dict[str, Any]:
+        resume = load_truth(source) if source.suffix == ".json" else parse_file(source).extracted
+        formats = tuple(f.strip() for f in fmt.split(",") if f.strip())
+        paths = export_resume(resume, profile, out, source.stem, formats)
+        files = []
+        for p in paths:
+            entry: dict[str, Any] = {"path": str(p), "format": p.suffix[1:]}
+            if verify:
+                doc = load_document(p)
+                rep = diff_resumes(
+                    resume, get_backend("heuristic").parse(doc, p.stem).extracted, p.stem
+                )
+                entry["roundtrip"] = f"{rep.fields_ok}/{rep.fields_total} fields parsed"
+                entry["roundtrip_ok"] = rep.fields_ok == rep.fields_total
+                entry["lint"] = lint_document(doc).rule_ids
+            files.append(entry)
+        return {"profile": profile, "files": files}
+
+    payload = run_or_fail(go, as_json)
+    emit(payload, as_json)
+    if verify and not all(f["roundtrip_ok"] and not f["lint"] for f in payload["files"]):
+        raise typer.Exit(code=1)

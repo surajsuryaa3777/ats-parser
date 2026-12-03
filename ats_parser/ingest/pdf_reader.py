@@ -100,7 +100,14 @@ def _page_lines(page: Any, pno: int) -> list[Line]:
             size = round(max(float(s.get("size", 0)) for s in spans), 1)
             top = round(float(ln["bbox"][1]) / height, 4)
             ends_near_margin = float(ln["bbox"][2]) / width > WRAP_FRAC
-            if wrap_open and out and out[-1].region == _region(top):
+            if (
+                wrap_open
+                and out
+                and out[-1].region == _region(top)
+                and out[-1].bold == bool(bold)
+                and abs((out[-1].size or 0) - size) < 0.6
+                and not bullet
+            ):
                 prev = out[-1]
                 out[-1] = prev.model_copy(
                     update={"text": clean_line(prev.text + " " + text), "bold": prev.bold and bold}
