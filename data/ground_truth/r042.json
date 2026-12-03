@@ -1,0 +1,61 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2023-05",
+      "issuer": "NEBOSH",
+      "name": "NEBOSH IGC"
+    }
+  ],
+  "contact": {
+    "email": "kiran.nair@example.com",
+    "linkedin": null,
+    "location": "Jumeirah Lake Towers, Dubai, UAE",
+    "phone": "+971504231488",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Business Administration",
+      "end_iso": "2022-06",
+      "institution": "Qatar University",
+      "location": "Sharjah, UAE",
+      "start_iso": "2018-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Kiran Nair",
+  "projects": [],
+  "skills": [
+    "Contract Drafting",
+    "Corporate Law",
+    "Compliance",
+    "Arabic Legal Translation"
+  ],
+  "summary": "Senior Legal Counsel with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Drafted 200 commercial contracts."
+      ],
+      "company": "Atlas Legal Partners",
+      "end_iso": null,
+      "location": "Sharjah, UAE",
+      "start_iso": "2025-07",
+      "title": "Senior Legal Counsel"
+    },
+    {
+      "bullets": [
+        "Drafted 200 commercial contracts.",
+        "Advised on DIFC regulatory filings."
+      ],
+      "company": "Northwind Analytics",
+      "end_iso": "2025-06",
+      "location": "Sharjah, UAE",
+      "start_iso": "2023-06",
+      "title": "Legal Counsel"
+    }
+  ]
+}

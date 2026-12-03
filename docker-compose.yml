@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    image: ats-parser:0.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      # Set these in your shell or an .env file; never commit real values.
+      API_KEY: ${API_KEY:-}
+      ATS_ENCRYPTION_KEY: ${ATS_ENCRYPTION_KEY:-}
+      ATS_ENABLE_HEURISTIC: "true"
+      ATS_LOG_PII: "false"
+    volumes:
+      - ats-data:/var/lib/ats
+    restart: unless-stopped
+
+volumes:
+  ats-data:

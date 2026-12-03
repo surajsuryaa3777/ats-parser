@@ -1,0 +1,56 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "maria.lopez@example.com",
+    "linkedin": null,
+    "location": "Austin, TX, USA",
+    "phone": "+15125550142",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Science in Computer Science",
+      "end_iso": "2017-05",
+      "institution": "University of Texas at Austin",
+      "location": "Austin, TX",
+      "start_iso": "2013-08"
+    }
+  ],
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "name": "Maria Lopez",
+  "projects": [],
+  "skills": [
+    "Python",
+    "Go",
+    "PostgreSQL",
+    "Kubernetes",
+    "AWS"
+  ],
+  "summary": "Backend engineer with 7 years building payment APIs in Python and Go.",
+  "work": [
+    {
+      "bullets": [
+        "Led migration of settlement service to Go, cutting p99 latency by 40%.",
+        "Mentored 4 engineers."
+      ],
+      "company": "Lonestar Payments Inc.",
+      "end_iso": null,
+      "location": "Austin, TX",
+      "start_iso": "2021-04",
+      "title": "Senior Software Engineer"
+    },
+    {
+      "bullets": [
+        "Built REST APIs serving 2M requests per day."
+      ],
+      "company": "Bluebonnet Labs",
+      "end_iso": "2021-03",
+      "location": "Austin, TX",
+      "start_iso": "2017-06",
+      "title": "Software Engineer"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2024-09",
+      "issuer": "PMI",
+      "name": "PMP"
+    }
+  ],
+  "contact": {
+    "email": "angelica.reyesbautista@example.com",
+    "linkedin": null,
+    "location": "Makati, Metro Manila, Philippines",
+    "phone": "+639177486421",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Arts in Education",
+      "end_iso": "2022-06",
+      "institution": "Heriot-Watt University",
+      "location": "Manila, Philippines",
+      "start_iso": "2018-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Filipino"
+  ],
+  "name": "Angelica Reyes-Bautista",
+  "projects": [],
+  "skills": [
+    "Oracle Financials",
+    "Excel",
+    "VAT Compliance",
+    "Budgeting"
+  ],
+  "summary": "Finance Manager with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Prepared VAT returns for 4 entities.",
+        "Closed monthly books three days faster."
+      ],
+      "company": "Gulf Horizon Contracting LLC",
+      "end_iso": null,
+      "location": "Manila, Philippines",
+      "start_iso": "2024-07",
+      "title": "Finance Manager"
+    }
+  ]
+}

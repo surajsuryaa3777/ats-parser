@@ -1,0 +1,60 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2016-12",
+      "issuer": "ACCA",
+      "name": "Chartered Accountant (ACCA)"
+    }
+  ],
+  "contact": {
+    "email": "ahmed.hassan@example.com",
+    "linkedin": null,
+    "location": "Salmiya, Kuwait",
+    "phone": "+96566123456",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Commerce in Accounting",
+      "end_iso": "2013-06",
+      "institution": "Cairo University",
+      "location": "Cairo, Egypt",
+      "start_iso": "2009-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Ahmed Hassan",
+  "projects": [],
+  "skills": [
+    "IFRS",
+    "External Audit",
+    "SAP FI",
+    "Financial Reporting"
+  ],
+  "summary": "Chartered accountant with audit and IFRS reporting experience.",
+  "work": [
+    {
+      "bullets": [
+        "Led IFRS 16 adoption."
+      ],
+      "company": "Kuwait Marine Holdings",
+      "end_iso": null,
+      "location": "Kuwait City, Kuwait",
+      "start_iso": "2020-06",
+      "title": "Finance Manager"
+    },
+    {
+      "bullets": [
+        "Led audits for 20 listed clients."
+      ],
+      "company": "Al Shamal Audit Partners",
+      "end_iso": "2018-01",
+      "location": "Kuwait City, Kuwait",
+      "start_iso": "2013-09",
+      "title": "Senior Auditor"
+    }
+  ]
+}

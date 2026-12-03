@@ -1,0 +1,56 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "angelica.reyesbautista@example.com",
+    "linkedin": null,
+    "location": "Al Olaya, Riyadh, Saudi Arabia",
+    "phone": "+966559976339",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "end_iso": "2020-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Jeddah, Saudi Arabia",
+      "start_iso": "2016-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Angelica Reyes-Bautista",
+  "projects": [],
+  "skills": [
+    "Google Classroom",
+    "Classroom Management",
+    "Curriculum Design",
+    "IGCSE"
+  ],
+  "summary": "Head of Department with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Raised A-level pass rate to 94%.",
+        "Mentored 5 new teachers."
+      ],
+      "company": "Al Noor Trading Co.",
+      "end_iso": null,
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2023-12",
+      "title": "Head of Department"
+    },
+    {
+      "bullets": [
+        "Raised A-level pass rate to 94%.",
+        "Mentored 5 new teachers."
+      ],
+      "company": "Saffron Foods Group",
+      "end_iso": "2023-10",
+      "location": "Riyadh, Saudi Arabia",
+      "start_iso": "2022-06",
+      "title": "Mathematics Teacher"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.venv
+.venv-pyresparser
+.tika
+.git
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+data/corpus
+data/bad_corpus
+data/ground_truth
+out
+*.db
+.env

@@ -1,0 +1,62 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2022-02",
+      "issuer": "PMI",
+      "name": "PMP"
+    }
+  ],
+  "contact": {
+    "email": "aisha.nasser@example.com",
+    "linkedin": null,
+    "location": "Hamra, Beirut, Lebanon",
+    "phone": "+9613830145",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Business Administration",
+      "end_iso": "2020-06",
+      "institution": "University of Toronto",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2016-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "name": "Aisha Nasser",
+  "projects": [],
+  "skills": [
+    "Quantity Surveying",
+    "FIDIC",
+    "AutoCAD"
+  ],
+  "summary": "Project Director with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Delivered a 22-storey tower on budget.",
+        "Managed 15 subcontractors."
+      ],
+      "company": "Dune Capital",
+      "end_iso": null,
+      "location": "Beirut, Lebanon",
+      "start_iso": "2024-11",
+      "title": "Project Director"
+    },
+    {
+      "bullets": [
+        "Delivered a 22-storey tower on budget.",
+        "Managed 15 subcontractors."
+      ],
+      "company": "Dune Capital",
+      "end_iso": "2024-03",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2022-02",
+      "title": "Senior Civil Engineer"
+    }
+  ]
+}

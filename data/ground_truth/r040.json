@@ -1,0 +1,67 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "hamad.abu.hamdan@example.com",
+    "linkedin": null,
+    "location": "Hamra, Beirut, Lebanon",
+    "phone": "+9613133976",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Higher Diploma in Electrical Engineering",
+      "end_iso": "2017-06",
+      "institution": "Higher Colleges of Technology",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2013-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "name": "Hamad Abu Hamdan",
+  "projects": [],
+  "skills": [
+    "Primavera P6",
+    "FIDIC",
+    "Quantity Surveying",
+    "AutoCAD"
+  ],
+  "summary": "Project Director with 3 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Managed 15 subcontractors.",
+        "Delivered a 22-storey tower on budget."
+      ],
+      "company": "Wadi Telecom",
+      "end_iso": null,
+      "location": "Beirut, Lebanon",
+      "start_iso": "2022-12",
+      "title": "Project Director"
+    },
+    {
+      "bullets": [
+        "Managed 15 subcontractors.",
+        "Delivered a 22-storey tower on budget."
+      ],
+      "company": "Al Noor Trading Co.",
+      "end_iso": "2022-11",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2021-09",
+      "title": "Senior Civil Engineer"
+    },
+    {
+      "bullets": [
+        "Managed 15 subcontractors."
+      ],
+      "company": "Coral Bay Resorts",
+      "end_iso": "2021-01",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2018-05",
+      "title": "Civil Engineer"
+    }
+  ]
+}

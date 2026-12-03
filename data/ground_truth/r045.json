@@ -1,0 +1,71 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2024-04",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Certified Solutions Architect"
+    }
+  ],
+  "contact": {
+    "email": "aisha.abu.bakr@example.com",
+    "linkedin": null,
+    "location": "Abdoun, Amman, Jordan",
+    "phone": "+962793040523",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Business Administration",
+      "end_iso": "2014-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Amman, Jordan",
+      "start_iso": "2010-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Aisha Abu Bakr",
+  "projects": [],
+  "skills": [
+    "dbt",
+    "Snowflake",
+    "Python",
+    "SQL"
+  ],
+  "summary": "Analytics Manager with 3 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Built executive dashboards used weekly.",
+        "Automated 30 manual reports."
+      ],
+      "company": "Gulf Horizon Contracting LLC",
+      "end_iso": "2026-11",
+      "location": "Amman, Jordan",
+      "start_iso": "2023-10",
+      "title": "Analytics Manager"
+    },
+    {
+      "bullets": [
+        "Built executive dashboards used weekly."
+      ],
+      "company": "Gulf Horizon Contracting LLC",
+      "end_iso": "2023-02",
+      "location": "Amman, Jordan",
+      "start_iso": "2019-02",
+      "title": "Business Intelligence Developer"
+    },
+    {
+      "bullets": [
+        "Built executive dashboards used weekly."
+      ],
+      "company": "Dune Capital",
+      "end_iso": "2017-11",
+      "location": "Amman, Jordan",
+      "start_iso": "2015-01",
+      "title": "Data Analyst"
+    }
+  ]
+}

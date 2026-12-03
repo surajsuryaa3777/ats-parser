@@ -1,0 +1,51 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2019-07",
+      "issuer": "PMI",
+      "name": "PMP"
+    }
+  ],
+  "contact": {
+    "email": "yousef.alqahtani@example.com",
+    "linkedin": null,
+    "location": "Juffair, Manama, Bahrain",
+    "phone": "+97335391093",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Diploma in Hospitality Management",
+      "end_iso": "2022-06",
+      "institution": "Zayed University",
+      "location": "Manama, Bahrain",
+      "start_iso": "2018-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Yousef Al-Qahtani",
+  "projects": [],
+  "skills": [
+    "Inventory",
+    "Customer Service",
+    "Cash Handling",
+    "Scheduling"
+  ],
+  "summary": "Store Manager with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Raised store NPS from 41 to 63.",
+        "Ran a team of 9 across two shifts."
+      ],
+      "company": "Oryx Systems",
+      "end_iso": "2026-11",
+      "location": "Manama, Bahrain",
+      "start_iso": "2023-04",
+      "title": "Store Manager"
+    }
+  ]
+}

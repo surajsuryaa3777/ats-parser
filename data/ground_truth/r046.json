@@ -1,0 +1,68 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2015-02",
+      "issuer": "CIPD",
+      "name": "CIPD Level 5"
+    }
+  ],
+  "contact": {
+    "email": "aisha.alotaibi@example.com",
+    "linkedin": null,
+    "location": "Al Khuwair, Muscat, Oman",
+    "phone": "+96895497020",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Diploma in Hospitality Management",
+      "end_iso": "2019-06",
+      "institution": "American University of Beirut",
+      "location": "Muscat, Oman",
+      "start_iso": "2015-09"
+    },
+    {
+      "degree": "Bachelor of Arts in English Literature",
+      "end_iso": "2015-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Muscat, Oman",
+      "start_iso": "2013-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Aisha Al-Otaibi",
+  "projects": [],
+  "skills": [
+    "IGCSE",
+    "Classroom Management",
+    "Google Classroom",
+    "Curriculum Design"
+  ],
+  "summary": "Head of Department with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Raised A-level pass rate to 94%.",
+        "Mentored 5 new teachers."
+      ],
+      "company": "Crescent Health Hospital",
+      "end_iso": null,
+      "location": "Muscat, Oman",
+      "start_iso": "2023-12",
+      "title": "Head of Department"
+    },
+    {
+      "bullets": [
+        "Raised A-level pass rate to 94%."
+      ],
+      "company": "Crescent Health Hospital",
+      "end_iso": "2023-11",
+      "location": "Muscat, Oman",
+      "start_iso": "2020-07",
+      "title": "Mathematics Teacher"
+    }
+  ]
+}

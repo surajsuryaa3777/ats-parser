@@ -1,0 +1,61 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2022-11",
+      "issuer": "IMA",
+      "name": "Certified Management Accountant"
+    }
+  ],
+  "contact": {
+    "email": "hessa.bin.salma.haddad@example.com",
+    "linkedin": null,
+    "location": "Hamra, Beirut, Lebanon",
+    "phone": "+9613885085",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Business Administration",
+      "end_iso": "2021-06",
+      "institution": "Cairo University",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2017-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "French",
+    "English"
+  ],
+  "name": "Hessa bin Salma Haddad",
+  "projects": [],
+  "skills": [
+    "Cerner",
+    "Patient Care",
+    "BLS"
+  ],
+  "summary": "Nurse Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Supervised a 20-bed ward."
+      ],
+      "company": "Najma Airways",
+      "end_iso": null,
+      "location": "Beirut, Lebanon",
+      "start_iso": "2024-07",
+      "title": "Nurse Manager"
+    },
+    {
+      "bullets": [
+        "Supervised a 20-bed ward.",
+        "Trained 12 new nurses."
+      ],
+      "company": "Palmgrove Hotels",
+      "end_iso": "2023-04",
+      "location": "Beirut, Lebanon",
+      "start_iso": "2022-01",
+      "title": "Charge Nurse"
+    }
+  ]
+}

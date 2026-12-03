@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     enable_daxtra: bool = False
     enable_rchilli: bool = False
 
+    # pyresparser runs out-of-process (Python 3.9 + spaCy 2); see scripts/setup_pyresparser.sh
+    pyresparser_python: Path | None = REPO_ROOT / ".venv-pyresparser" / "bin" / "python"
+    pyresparser_timeout_s: int = 600
+    # Apache Tika (tika-python); a local server jar avoids a runtime download
+    tika_server_jar: str | None = str(REPO_ROOT / ".tika" / "tika-server.jar")
+
     # Commercial adapters: no-op when unset
     textkernel_api_key: SecretStr | None = Field(
         default=None, validation_alias="TEXTKERNEL_API_KEY"

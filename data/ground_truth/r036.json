@@ -1,0 +1,82 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2024-01",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Certified Solutions Architect"
+    }
+  ],
+  "contact": {
+    "email": "huda.alotaibi@example.com",
+    "linkedin": null,
+    "location": "Abdoun, Amman, Jordan",
+    "phone": "+962792053799",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Arts in Education",
+      "end_iso": "2016-06",
+      "institution": "Cairo University",
+      "location": "Amman, Jordan",
+      "start_iso": "2012-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Huda Al-Otaibi",
+  "projects": [],
+  "skills": [
+    "IFRS",
+    "Excel",
+    "VAT Compliance"
+  ],
+  "summary": "Finance Manager with 4 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Closed monthly books three days faster."
+      ],
+      "company": "Granite & Steel Construction",
+      "end_iso": "2026-11",
+      "location": "Amman, Jordan",
+      "start_iso": "2024-06",
+      "title": "Finance Manager"
+    },
+    {
+      "bullets": [
+        "Closed monthly books three days faster.",
+        "Prepared VAT returns for 4 entities."
+      ],
+      "company": "Mirage Media",
+      "end_iso": "2024-04",
+      "location": "Amman, Jordan",
+      "start_iso": "2022-11",
+      "title": "Senior Accountant"
+    },
+    {
+      "bullets": [
+        "Closed monthly books three days faster.",
+        "Prepared VAT returns for 4 entities."
+      ],
+      "company": "Qamar Software",
+      "end_iso": "2022-03",
+      "location": "Amman, Jordan",
+      "start_iso": "2019-07",
+      "title": "Accountant"
+    },
+    {
+      "bullets": [
+        "Closed monthly books three days faster.",
+        "Prepared VAT returns for 4 entities."
+      ],
+      "company": "Pinnacle Advisory Ltd",
+      "end_iso": "2018-04",
+      "location": "Amman, Jordan",
+      "start_iso": "2016-11",
+      "title": "Junior Accountant"
+    }
+  ]
+}

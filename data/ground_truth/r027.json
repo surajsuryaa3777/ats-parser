@@ -1,0 +1,72 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2019-07",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Certified Solutions Architect"
+    }
+  ],
+  "contact": {
+    "email": "ayesha.siddiqui@example.com",
+    "linkedin": null,
+    "location": "PO Box 3110, Al Khobar, Saudi Arabia",
+    "phone": "+966552757772",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "end_iso": "2016-06",
+      "institution": "Zayed University",
+      "location": "Riyadh, Saudi Arabia",
+      "start_iso": "2012-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Ayesha Siddiqui",
+  "projects": [],
+  "skills": [
+    "Customer Service",
+    "Inventory",
+    "Scheduling",
+    "Cash Handling"
+  ],
+  "summary": "Store Manager with 3 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Ran a team of 9 across two shifts."
+      ],
+      "company": "Palmgrove Hotels",
+      "end_iso": "2026-11",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2023-04",
+      "title": "Store Manager"
+    },
+    {
+      "bullets": [
+        "Raised store NPS from 41 to 63.",
+        "Ran a team of 9 across two shifts."
+      ],
+      "company": "Cedar Bank",
+      "end_iso": "2023-03",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2020-04",
+      "title": "Shift Supervisor"
+    },
+    {
+      "bullets": [
+        "Raised store NPS from 41 to 63.",
+        "Ran a team of 9 across two shifts."
+      ],
+      "company": "Dune Capital",
+      "end_iso": "2020-03",
+      "location": "Dammam, Saudi Arabia",
+      "start_iso": "2016-10",
+      "title": "Barista"
+    }
+  ]
+}

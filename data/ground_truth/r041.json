@@ -1,0 +1,69 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2023-07",
+      "issuer": "NEBOSH",
+      "name": "NEBOSH IGC"
+    }
+  ],
+  "contact": {
+    "email": "aisha.abu.hamdan@example.com",
+    "linkedin": null,
+    "location": "Smouha, Alexandria, Egypt",
+    "phone": "+201076040250",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Business Administration",
+      "end_iso": "2019-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Cairo, Egypt",
+      "start_iso": "2015-09"
+    },
+    {
+      "degree": "Bachelor of Arts in English Literature",
+      "end_iso": "2015-06",
+      "institution": "Zayed University",
+      "location": "Alexandria, Egypt",
+      "start_iso": "2011-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Aisha Abu Hamdan",
+  "projects": [],
+  "skills": [
+    "Safety Procedures",
+    "Customer Service",
+    "Arabic",
+    "First Aid"
+  ],
+  "summary": "Cabin Crew Purser with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Led cabin service on long-haul routes.",
+        "Completed annual safety recertification."
+      ],
+      "company": "Oryx Systems",
+      "end_iso": null,
+      "location": "Alexandria, Egypt",
+      "start_iso": "2024-05",
+      "title": "Cabin Crew Purser"
+    },
+    {
+      "bullets": [
+        "Completed annual safety recertification.",
+        "Led cabin service on long-haul routes."
+      ],
+      "company": "Oryx Systems",
+      "end_iso": "2023-09",
+      "location": "Cairo, Egypt",
+      "start_iso": "2020-03",
+      "title": "Senior Flight Attendant"
+    }
+  ]
+}

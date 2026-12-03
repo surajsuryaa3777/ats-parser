@@ -1,0 +1,57 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "hessa.alotaibi@example.com",
+    "linkedin": null,
+    "location": "Salmiya, Kuwait",
+    "phone": "+96564171870",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "LLB Law",
+      "end_iso": "2021-06",
+      "institution": "Qatar University",
+      "location": "Kuwait City, Kuwait",
+      "start_iso": "2017-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Hessa Al-Otaibi",
+  "projects": [],
+  "skills": [
+    "Docker",
+    "React",
+    "Java",
+    "PostgreSQL",
+    "Kafka",
+    "Spring Boot"
+  ],
+  "summary": "Engineering Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Cut CI time from 40 to 12 minutes."
+      ],
+      "company": "Oryx Systems",
+      "end_iso": null,
+      "location": "Kuwait City, Kuwait",
+      "start_iso": "2024-11",
+      "title": "Engineering Manager"
+    },
+    {
+      "bullets": [
+        "Cut CI time from 40 to 12 minutes.",
+        "Built a payments service handling 1M transactions a day."
+      ],
+      "company": "Oryx Systems",
+      "end_iso": "2023-08",
+      "location": "Kuwait City, Kuwait",
+      "start_iso": "2021-11",
+      "title": "Senior Software Engineer"
+    }
+  ]
+}

@@ -1,0 +1,648 @@
+{
+  "backends": {
+    "heuristic": {
+      "by_format": {
+        "docx": {
+          "accuracy": 1.0,
+          "ok": 910,
+          "total": 910
+        },
+        "pdf": {
+          "accuracy": 1.0,
+          "ok": 910,
+          "total": 910
+        }
+      },
+      "failing_field_keys": [],
+      "fields_ok": 1820,
+      "fields_total": 1820,
+      "files": {
+        "r001.docx": "17/17",
+        "r001.pdf": "17/17",
+        "r002.docx": "21/21",
+        "r002.pdf": "21/21",
+        "r003.docx": "21/21",
+        "r003.pdf": "21/21",
+        "r004.docx": "17/17",
+        "r004.pdf": "17/17",
+        "r005.docx": "21/21",
+        "r005.pdf": "21/21",
+        "r006.docx": "17/17",
+        "r006.pdf": "17/17",
+        "r007.docx": "17/17",
+        "r007.pdf": "17/17",
+        "r008.docx": "17/17",
+        "r008.pdf": "17/17",
+        "r009.docx": "17/17",
+        "r009.pdf": "17/17",
+        "r010.docx": "17/17",
+        "r010.pdf": "17/17",
+        "r011.docx": "13/13",
+        "r011.pdf": "13/13",
+        "r012.docx": "29/29",
+        "r012.pdf": "29/29",
+        "r013.docx": "17/17",
+        "r013.pdf": "17/17",
+        "r014.docx": "21/21",
+        "r014.pdf": "21/21",
+        "r015.docx": "13/13",
+        "r015.pdf": "13/13",
+        "r016.docx": "17/17",
+        "r016.pdf": "17/17",
+        "r017.docx": "13/13",
+        "r017.pdf": "13/13",
+        "r018.docx": "21/21",
+        "r018.pdf": "21/21",
+        "r019.docx": "17/17",
+        "r019.pdf": "17/17",
+        "r020.docx": "17/17",
+        "r020.pdf": "17/17",
+        "r021.docx": "17/17",
+        "r021.pdf": "17/17",
+        "r022.docx": "17/17",
+        "r022.pdf": "17/17",
+        "r023.docx": "17/17",
+        "r023.pdf": "17/17",
+        "r024.docx": "13/13",
+        "r024.pdf": "13/13",
+        "r025.docx": "17/17",
+        "r025.pdf": "17/17",
+        "r026.docx": "17/17",
+        "r026.pdf": "17/17",
+        "r027.docx": "21/21",
+        "r027.pdf": "21/21",
+        "r028.docx": "13/13",
+        "r028.pdf": "13/13",
+        "r029.docx": "17/17",
+        "r029.pdf": "17/17",
+        "r030.docx": "25/25",
+        "r030.pdf": "25/25",
+        "r031.docx": "21/21",
+        "r031.pdf": "21/21",
+        "r032.docx": "17/17",
+        "r032.pdf": "17/17",
+        "r033.docx": "21/21",
+        "r033.pdf": "21/21",
+        "r034.docx": "17/17",
+        "r034.pdf": "17/17",
+        "r035.docx": "17/17",
+        "r035.pdf": "17/17",
+        "r036.docx": "25/25",
+        "r036.pdf": "25/25",
+        "r037.docx": "21/21",
+        "r037.pdf": "21/21",
+        "r038.docx": "17/17",
+        "r038.pdf": "17/17",
+        "r039.docx": "21/21",
+        "r039.pdf": "21/21",
+        "r040.docx": "21/21",
+        "r040.pdf": "21/21",
+        "r041.docx": "21/21",
+        "r041.pdf": "21/21",
+        "r042.docx": "17/17",
+        "r042.pdf": "17/17",
+        "r043.docx": "17/17",
+        "r043.pdf": "17/17",
+        "r044.docx": "17/17",
+        "r044.pdf": "17/17",
+        "r045.docx": "21/21",
+        "r045.pdf": "21/21",
+        "r046.docx": "21/21",
+        "r046.pdf": "21/21",
+        "r047.docx": "13/13",
+        "r047.pdf": "13/13",
+        "r048.docx": "17/17",
+        "r048.pdf": "17/17",
+        "r049.docx": "17/17",
+        "r049.pdf": "17/17",
+        "r050.docx": "17/17",
+        "r050.pdf": "17/17"
+      },
+      "gated": true,
+      "overall": 1.0,
+      "per_field": {
+        "education.degree": {
+          "accuracy": 1.0,
+          "ok": 126,
+          "total": 126
+        },
+        "education.end": {
+          "accuracy": 1.0,
+          "ok": 126,
+          "total": 126
+        },
+        "education.institution": {
+          "accuracy": 1.0,
+          "ok": 126,
+          "total": 126
+        },
+        "education.start": {
+          "accuracy": 1.0,
+          "ok": 126,
+          "total": 126
+        },
+        "email": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "location": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "name": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "phone": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "skills_present": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "work.company": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        },
+        "work.end": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        },
+        "work.start": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        },
+        "work.title": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        }
+      },
+      "summary": "1820/1820 fields parsed"
+    },
+    "pyresparser": {
+      "by_format": {
+        "docx": {
+          "accuracy": 0.141758,
+          "ok": 129,
+          "total": 910
+        },
+        "pdf": {
+          "accuracy": 0.201099,
+          "ok": 183,
+          "total": 910
+        }
+      },
+      "failing_field_keys": [
+        "education[0].degree",
+        "education[0].end",
+        "education[0].institution",
+        "education[0].start",
+        "education[1].degree",
+        "education[1].end",
+        "education[1].institution",
+        "education[1].start",
+        "location",
+        "name",
+        "phone",
+        "work[0].company",
+        "work[0].end",
+        "work[0].start",
+        "work[0].title",
+        "work[1].company",
+        "work[1].end",
+        "work[1].start",
+        "work[1].title",
+        "work[2].company",
+        "work[2].end",
+        "work[2].start",
+        "work[2].title",
+        "work[3].company",
+        "work[3].end",
+        "work[3].start",
+        "work[3].title"
+      ],
+      "fields_ok": 312,
+      "fields_total": 1820,
+      "files": {
+        "r001.docx": "4/17",
+        "r001.pdf": "5/17",
+        "r002.docx": "3/21",
+        "r002.pdf": "3/21",
+        "r003.docx": "3/21",
+        "r003.pdf": "2/21",
+        "r004.docx": "3/17",
+        "r004.pdf": "4/17",
+        "r005.docx": "3/21",
+        "r005.pdf": "4/21",
+        "r006.docx": "3/17",
+        "r006.pdf": "3/17",
+        "r007.docx": "2/17",
+        "r007.pdf": "3/17",
+        "r008.docx": "3/17",
+        "r008.pdf": "3/17",
+        "r009.docx": "2/17",
+        "r009.pdf": "3/17",
+        "r010.docx": "4/17",
+        "r010.pdf": "5/17",
+        "r011.docx": "3/13",
+        "r011.pdf": "3/13",
+        "r012.docx": "3/29",
+        "r012.pdf": "6/29",
+        "r013.docx": "2/17",
+        "r013.pdf": "5/17",
+        "r014.docx": "2/21",
+        "r014.pdf": "3/21",
+        "r015.docx": "3/13",
+        "r015.pdf": "2/13",
+        "r016.docx": "2/17",
+        "r016.pdf": "6/17",
+        "r017.docx": "2/13",
+        "r017.pdf": "4/13",
+        "r018.docx": "3/21",
+        "r018.pdf": "3/21",
+        "r019.docx": "2/17",
+        "r019.pdf": "3/17",
+        "r020.docx": "2/17",
+        "r020.pdf": "3/17",
+        "r021.docx": "4/17",
+        "r021.pdf": "6/17",
+        "r022.docx": "2/17",
+        "r022.pdf": "4/17",
+        "r023.docx": "2/17",
+        "r023.pdf": "3/17",
+        "r024.docx": "2/13",
+        "r024.pdf": "2/13",
+        "r025.docx": "2/17",
+        "r025.pdf": "3/17",
+        "r026.docx": "3/17",
+        "r026.pdf": "5/17",
+        "r027.docx": "2/21",
+        "r027.pdf": "4/21",
+        "r028.docx": "3/13",
+        "r028.pdf": "5/13",
+        "r029.docx": "2/17",
+        "r029.pdf": "2/17",
+        "r030.docx": "2/25",
+        "r030.pdf": "2/25",
+        "r031.docx": "2/21",
+        "r031.pdf": "6/21",
+        "r032.docx": "5/17",
+        "r032.pdf": "5/17",
+        "r033.docx": "2/21",
+        "r033.pdf": "4/21",
+        "r034.docx": "2/17",
+        "r034.pdf": "3/17",
+        "r035.docx": "3/17",
+        "r035.pdf": "2/17",
+        "r036.docx": "2/25",
+        "r036.pdf": "3/25",
+        "r037.docx": "3/21",
+        "r037.pdf": "5/21",
+        "r038.docx": "3/17",
+        "r038.pdf": "5/17",
+        "r039.docx": "3/21",
+        "r039.pdf": "2/21",
+        "r040.docx": "2/21",
+        "r040.pdf": "3/21",
+        "r041.docx": "2/21",
+        "r041.pdf": "4/21",
+        "r042.docx": "3/17",
+        "r042.pdf": "4/17",
+        "r043.docx": "2/17",
+        "r043.pdf": "4/17",
+        "r044.docx": "2/17",
+        "r044.pdf": "3/17",
+        "r045.docx": "3/21",
+        "r045.pdf": "4/21",
+        "r046.docx": "2/21",
+        "r046.pdf": "4/21",
+        "r047.docx": "4/13",
+        "r047.pdf": "6/13",
+        "r048.docx": "2/17",
+        "r048.pdf": "3/17",
+        "r049.docx": "2/17",
+        "r049.pdf": "2/17",
+        "r050.docx": "2/17",
+        "r050.pdf": "2/17"
+      },
+      "gated": false,
+      "overall": 0.171429,
+      "per_field": {
+        "education.degree": {
+          "accuracy": 0.261905,
+          "ok": 33,
+          "total": 126
+        },
+        "education.end": {
+          "accuracy": 0.0,
+          "ok": 0,
+          "total": 126
+        },
+        "education.institution": {
+          "accuracy": 0.0,
+          "ok": 0,
+          "total": 126
+        },
+        "education.start": {
+          "accuracy": 0.0,
+          "ok": 0,
+          "total": 126
+        },
+        "email": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "location": {
+          "accuracy": 0.0,
+          "ok": 0,
+          "total": 100
+        },
+        "name": {
+          "accuracy": 0.32,
+          "ok": 32,
+          "total": 100
+        },
+        "phone": {
+          "accuracy": 0.08,
+          "ok": 8,
+          "total": 100
+        },
+        "skills_present": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "work.company": {
+          "accuracy": 0.04902,
+          "ok": 10,
+          "total": 204
+        },
+        "work.end": {
+          "accuracy": 0.0,
+          "ok": 0,
+          "total": 204
+        },
+        "work.start": {
+          "accuracy": 0.0,
+          "ok": 0,
+          "total": 204
+        },
+        "work.title": {
+          "accuracy": 0.142157,
+          "ok": 29,
+          "total": 204
+        }
+      },
+      "summary": "312/1820 fields parsed"
+    },
+    "tika": {
+      "by_format": {
+        "docx": {
+          "accuracy": 0.995604,
+          "ok": 906,
+          "total": 910
+        },
+        "pdf": {
+          "accuracy": 0.993407,
+          "ok": 904,
+          "total": 910
+        }
+      },
+      "failing_field_keys": [
+        "education[0].degree",
+        "education[0].institution",
+        "work[1].title",
+        "work[2].title"
+      ],
+      "fields_ok": 1810,
+      "fields_total": 1820,
+      "files": {
+        "r001.docx": "17/17",
+        "r001.pdf": "17/17",
+        "r002.docx": "21/21",
+        "r002.pdf": "19/21",
+        "r003.docx": "21/21",
+        "r003.pdf": "21/21",
+        "r004.docx": "17/17",
+        "r004.pdf": "17/17",
+        "r005.docx": "21/21",
+        "r005.pdf": "21/21",
+        "r006.docx": "17/17",
+        "r006.pdf": "17/17",
+        "r007.docx": "17/17",
+        "r007.pdf": "17/17",
+        "r008.docx": "17/17",
+        "r008.pdf": "17/17",
+        "r009.docx": "17/17",
+        "r009.pdf": "17/17",
+        "r010.docx": "17/17",
+        "r010.pdf": "17/17",
+        "r011.docx": "13/13",
+        "r011.pdf": "13/13",
+        "r012.docx": "29/29",
+        "r012.pdf": "29/29",
+        "r013.docx": "17/17",
+        "r013.pdf": "17/17",
+        "r014.docx": "21/21",
+        "r014.pdf": "21/21",
+        "r015.docx": "13/13",
+        "r015.pdf": "13/13",
+        "r016.docx": "17/17",
+        "r016.pdf": "17/17",
+        "r017.docx": "13/13",
+        "r017.pdf": "13/13",
+        "r018.docx": "21/21",
+        "r018.pdf": "21/21",
+        "r019.docx": "17/17",
+        "r019.pdf": "17/17",
+        "r020.docx": "17/17",
+        "r020.pdf": "17/17",
+        "r021.docx": "16/17",
+        "r021.pdf": "16/17",
+        "r022.docx": "17/17",
+        "r022.pdf": "17/17",
+        "r023.docx": "17/17",
+        "r023.pdf": "17/17",
+        "r024.docx": "13/13",
+        "r024.pdf": "13/13",
+        "r025.docx": "17/17",
+        "r025.pdf": "17/17",
+        "r026.docx": "17/17",
+        "r026.pdf": "17/17",
+        "r027.docx": "21/21",
+        "r027.pdf": "21/21",
+        "r028.docx": "13/13",
+        "r028.pdf": "13/13",
+        "r029.docx": "17/17",
+        "r029.pdf": "17/17",
+        "r030.docx": "25/25",
+        "r030.pdf": "25/25",
+        "r031.docx": "21/21",
+        "r031.pdf": "21/21",
+        "r032.docx": "17/17",
+        "r032.pdf": "17/17",
+        "r033.docx": "20/21",
+        "r033.pdf": "20/21",
+        "r034.docx": "17/17",
+        "r034.pdf": "17/17",
+        "r035.docx": "17/17",
+        "r035.pdf": "17/17",
+        "r036.docx": "25/25",
+        "r036.pdf": "25/25",
+        "r037.docx": "21/21",
+        "r037.pdf": "21/21",
+        "r038.docx": "17/17",
+        "r038.pdf": "17/17",
+        "r039.docx": "21/21",
+        "r039.pdf": "21/21",
+        "r040.docx": "21/21",
+        "r040.pdf": "21/21",
+        "r041.docx": "21/21",
+        "r041.pdf": "21/21",
+        "r042.docx": "17/17",
+        "r042.pdf": "17/17",
+        "r043.docx": "17/17",
+        "r043.pdf": "17/17",
+        "r044.docx": "17/17",
+        "r044.pdf": "17/17",
+        "r045.docx": "19/21",
+        "r045.pdf": "19/21",
+        "r046.docx": "21/21",
+        "r046.pdf": "21/21",
+        "r047.docx": "13/13",
+        "r047.pdf": "13/13",
+        "r048.docx": "17/17",
+        "r048.pdf": "17/17",
+        "r049.docx": "17/17",
+        "r049.pdf": "17/17",
+        "r050.docx": "17/17",
+        "r050.pdf": "17/17"
+      },
+      "gated": true,
+      "overall": 0.994505,
+      "per_field": {
+        "education.degree": {
+          "accuracy": 0.992063,
+          "ok": 125,
+          "total": 126
+        },
+        "education.end": {
+          "accuracy": 1.0,
+          "ok": 126,
+          "total": 126
+        },
+        "education.institution": {
+          "accuracy": 0.992063,
+          "ok": 125,
+          "total": 126
+        },
+        "education.start": {
+          "accuracy": 1.0,
+          "ok": 126,
+          "total": 126
+        },
+        "email": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "location": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "name": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "phone": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "skills_present": {
+          "accuracy": 1.0,
+          "ok": 100,
+          "total": 100
+        },
+        "work.company": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        },
+        "work.end": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        },
+        "work.start": {
+          "accuracy": 1.0,
+          "ok": 204,
+          "total": 204
+        },
+        "work.title": {
+          "accuracy": 0.960784,
+          "ok": 196,
+          "total": 204
+        }
+      },
+      "summary": "1810/1820 fields parsed"
+    }
+  },
+  "claim": "verified field-level compatibility (field counts, not a score)",
+  "corpus": {
+    "by_format": {
+      "docx": 50,
+      "pdf": 50
+    },
+    "files": 100,
+    "ground_truths": 50
+  },
+  "determinism": 1.0,
+  "gate": {
+    "failures": [],
+    "gated_backends": [
+      "heuristic",
+      "tika"
+    ],
+    "linter_min": 0.95,
+    "overall_min": 0.95,
+    "passed": true,
+    "per_field_min": 0.9
+  },
+  "linter": {
+    "detection_rate": 1.0,
+    "exact_match_rate": 1.0,
+    "files": 30,
+    "mismatches": {}
+  },
+  "required_fields": [
+    "name",
+    "email",
+    "phone",
+    "location",
+    "work.title",
+    "work.company",
+    "work.start",
+    "work.end",
+    "education.degree",
+    "education.institution",
+    "education.start",
+    "education.end",
+    "skills_present"
+  ],
+  "tool": "ats-parser",
+  "version": "0.1.0"
+}

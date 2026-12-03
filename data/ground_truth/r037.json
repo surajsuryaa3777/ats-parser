@@ -1,0 +1,68 @@
+{
+  "certifications": [
+    {
+      "date_iso": "2017-06",
+      "issuer": "IMA",
+      "name": "Certified Management Accountant"
+    }
+  ],
+  "contact": {
+    "email": "kiran.nair@example.com",
+    "linkedin": null,
+    "location": "Jumeirah Lake Towers, Dubai, UAE",
+    "phone": "+971501019786",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Business Administration",
+      "end_iso": "2020-06",
+      "institution": "Sultan Qaboos University",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2016-09"
+    },
+    {
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "end_iso": "2016-06",
+      "institution": "London School of Economics",
+      "location": "Dubai, UAE",
+      "start_iso": "2014-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Kiran Nair",
+  "projects": [],
+  "skills": [
+    "Patient Care",
+    "BLS",
+    "Cerner",
+    "Infection Control"
+  ],
+  "summary": "Nurse Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Supervised a 20-bed ward.",
+        "Trained 12 new nurses."
+      ],
+      "company": "Harbourline Logistics",
+      "end_iso": "2026-11",
+      "location": "Dubai, UAE",
+      "start_iso": "2023-04",
+      "title": "Nurse Manager"
+    },
+    {
+      "bullets": [
+        "Supervised a 20-bed ward."
+      ],
+      "company": "Coral Bay Resorts",
+      "end_iso": "2023-03",
+      "location": "Abu Dhabi, UAE",
+      "start_iso": "2021-09",
+      "title": "Charge Nurse"
+    }
+  ]
+}

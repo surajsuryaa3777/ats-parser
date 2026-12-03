@@ -1,0 +1,63 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "priya.r@example.com",
+    "linkedin": null,
+    "location": "West Bay, Doha, Qatar",
+    "phone": "+97433123456",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Master of Technology in Data Science",
+      "end_iso": "2017-06",
+      "institution": "Indian Institute of Science",
+      "location": "Bengaluru, India",
+      "start_iso": "2015-08"
+    },
+    {
+      "degree": "Bachelor of Engineering in Electronics",
+      "end_iso": "2015-05",
+      "institution": "Anna University",
+      "location": "Chennai, India",
+      "start_iso": "2011-08"
+    }
+  ],
+  "languages": [
+    "English",
+    "Tamil",
+    "Hindi"
+  ],
+  "name": "Priya Raghunathan",
+  "projects": [],
+  "skills": [
+    "Python",
+    "Machine Learning",
+    "Pandas",
+    "Spark",
+    "Tableau"
+  ],
+  "summary": "Data scientist working on demand forecasting for logistics.",
+  "work": [
+    {
+      "bullets": [
+        "Shipped a demand forecast that cut stockouts by 18%."
+      ],
+      "company": "Al Wakra Logistics",
+      "end_iso": null,
+      "location": "Doha, Qatar",
+      "start_iso": "2021-01",
+      "title": "Data Scientist"
+    },
+    {
+      "bullets": [
+        "Automated weekly reporting for 30 clients."
+      ],
+      "company": "Deccan Analytics Pvt Ltd",
+      "end_iso": "2020-11",
+      "location": "Bengaluru, India",
+      "start_iso": "2017-07",
+      "title": "Data Analyst"
+    }
+  ]
+}

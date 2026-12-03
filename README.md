@@ -1,48 +1,139 @@
 # ats-parser
 
-Resume parser & ATS compatibility engine. It ingests DOCX, PDF and TXT resumes, parses them
-with several independent parser backends, normalizes the output into one schema, diffs it
-against ground truth and reports **verified field-level compatibility** ("11/12 fields parsed").
+Resume parser and ATS compatibility engine. It ingests DOCX, PDF and TXT resumes, parses
+them with several independent parser backends, normalizes the output into one schema, diffs
+it against ground truth, lints the formatting, and exports ATS-safe DOCX/PDF files.
 
-It never produces an "ATS score" and never promises that a resume will pass any ATS.
+Results are reported as **verified field-level compatibility**: field counts such as
+"11/12 fields parsed", never an "ATS score", and never a promise that a resume will pass any
+applicant tracking system. See [LEGAL.md](LEGAL.md).
 
-> Status: under construction (Phase 1 — skeleton). Full docs land in Phase 9.
+## What it does
+
+| Command | What you get |
+|---|---|
+| `ats-parser parse cv.pdf` | Structured resume (name, contact, work, education, skills...) from each backend |
+| `ats-parser diff cv.pdf --truth cv.json` | Field-by-field match / mismatch / weak per backend |
+| `ats-parser lint cv.docx` | Formatting findings L001-L012 (tables, columns, text boxes, header contact info, skill bars, fonts...) |
+| `ats-parser preview cv.pdf -o preview.html` | Self-contained HTML "ATS Preview": ✅/❌/⚠️ per field plus the raw text each parser saw |
+| `ats-parser export cv.json -p workday` | Single-column ATS-safe DOCX + PDF; re-parsed and diffed with `--verify` |
+| `ats-parser benchmark` | Corpus benchmark and accuracy gate; writes `report.json` |
+
+Every command takes `--json` for machine-readable output.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[DOCX / PDF / TXT] --> I[ingest<br/>python-docx + lxml<br/>PyMuPDF + pdfplumber]
+    I --> D[IngestedDoc<br/>ordered lines + layout facts]
+    D --> L[linter L001-L012]
+    D --> H[heuristic backend]
+    D --> T[Tika backend]
+    D --> P[pyresparser backend<br/>isolated py3.9 venv]
+    D -.-> C[commercial stubs<br/>Textkernel / Daxtra / RChilli<br/>off unless keyed]
+    H & T & P & C --> N[normalize<br/>dates, phones, names, headings]
+    N --> R[Resume schema]
+    R --> X[diff vs ground truth]
+    X & L --> V[ATS Preview<br/>HTML / JSON]
+    R --> E[export profiles<br/>DOCX writer -> LibreOffice PDF]
+    E -->|re-parse| I
+    X --> B[benchmark -> report.json]
+    R --> S[(encrypted store<br/>SQLite / Postgres)]
+```
+
+Headings, date formats, fonts and lexicons live in `data/headings.yaml`; export profiles in
+`data/profiles/*.yaml`. Nothing of that is hard-coded. Details: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Quick start
 
 ```bash
-uv sync
+uv sync --extra tika
 uv run ats-parser --help
-uv run pytest
+uv run ats-parser preview data/corpus/r002.pdf -o preview.html
+
+# optional backends
+scripts/setup_tika.sh          # downloads the Tika server jar (needs Java)
+scripts/setup_pyresparser.sh   # builds the isolated Python 3.9 venv
+
+# PDF export needs LibreOffice (soffice) on PATH
+uv run ats-parser export data/ground_truth/r001.json -p greenhouse -o out
 ```
 
-## Layout
+### API (Docker)
 
+```bash
+cp .env.example .env        # set ATS_ENCRYPTION_KEY and API_KEY
+docker compose up --build
+curl -H "X-API-Key: $API_KEY" -F file=@cv.pdf localhost:8000/parse
 ```
-ats_parser/
-  schema/      pydantic data model (Resume, ParseResult, DiffReport, LintReport, ATSPreview)
-  ingest/      DOCX / PDF / TXT readers
-  parsers/     backends: heuristic, pyresparser, commercial stubs (textkernel, daxtra, rchilli)
-  normalize/   dates, phones, names, headings
-  linter/      rules L001–L012
-  diff/        field-level diff vs ground truth
-  export/      ATS-safe DOCX writer + LibreOffice PDF
-  preview/     self-contained HTML ATS Preview
-  benchmark/   corpus benchmark + determinism check
-  storage/     SQLAlchemy store with encrypted PII
-  api/         FastAPI app
-  config.py    pydantic-settings
-  cli.py       typer CLI
-data/
-  headings.yaml     section headings & date formats (never hard-coded)
-  profiles/         export profiles per platform
-  ground_truth/     hand-written ground-truth JSON resumes
-  corpus/           DOCX/PDF generated from ground truth
-  bad_corpus/       30 files with injected formatting violations
-scripts/            build_corpus.py, build_bad_corpus.py
-tests/              pytest suite incl. test_accuracy.py
+
+Endpoints: `GET /health`, `GET /version`, `POST /parse` (`store=true` keeps an encrypted
+copy), `POST /lint`, `POST /diff`, `POST /preview` (`format=html|json`), `POST /export`,
+`GET /resumes/{id}`, `DELETE /resumes/{id}`. Uploads are capped at 10 MB and processed in a
+temporary directory that is deleted after each request. `scripts/docker_smoke.sh` builds the
+image and exercises every endpoint inside the container.
+
+## Benchmark
+
+`report.json` is committed and regenerated byte for byte by `tests/test_accuracy.py`
+(`uv run ats-parser benchmark`). Corpus: 50 ground-truth resumes, each rendered as DOCX and
+PDF (100 files), 13 required field categories, 1,820 field checks per backend.
+
+| Backend | Fields parsed | DOCX | PDF | Gated |
+|---|---|---|---|---|
+| heuristic | 1820/1820 | 910/910 | 910/910 | yes |
+| tika | 1810/1820 | 906/910 | 904/910 | yes |
+| pyresparser | 312/1820 | 129/910 | 183/910 | no (reported only) |
+
+- Linter: 30/30 bad-corpus files detected (exact rule match 30/30).
+- Determinism: 1.0 (every file parsed twice, identical output).
+- Gate: gated backends ≥95% overall and ≥90% per field, linter ≥95%, determinism 1.0. Passed.
+
+pyresparser does not extract dates, locations or per-role employers, so it is reported but not
+gated. **Caveat:** the corpus is synthetic and was built alongside the heuristic parser, using
+templates this project wrote. Treat these numbers as regression tests for this tool, not as
+accuracy on real-world resumes.
+
+## Compatibility matrix
+
+Each ground truth is exported with every profile to DOCX and PDF, re-parsed and diffed
+(`compatibility.json`, checked by `tests/test_compat.py`). This measures how reliably the
+bundled parsers read ats-parser's own exports; it says nothing about any vendor's ATS.
+
+## Backend: heuristic
+
+| Profile | name | email | phone | location | work.title | work.company | work.start | work.end | education.degree | education.institution | education.start | education.end | skills_present | Fields parsed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bayt | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1820/1820 fields parsed |
+| greenhouse | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1820/1820 fields parsed |
+| icims | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1820/1820 fields parsed |
+| linkedin | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1820/1820 fields parsed |
+| taleo | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1820/1820 fields parsed |
+| workday | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1820/1820 fields parsed |
+
+## Backend: tika
+
+| Profile | name | email | phone | location | work.title | work.company | work.start | work.end | education.degree | education.institution | education.start | education.end | skills_present | Fields parsed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bayt | 100% | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1812/1820 fields parsed |
+| greenhouse | 100% | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1812/1820 fields parsed |
+| icims | 100% | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1812/1820 fields parsed |
+| linkedin | 100% | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1812/1820 fields parsed |
+| taleo | 100% | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1812/1820 fields parsed |
+| workday | 100% | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 1812/1820 fields parsed |
+
+## Development
+
+```bash
+uv run ruff check . && uv run ruff format --check .
+uv run mypy --strict ats_parser
+uv run pytest            # -ra --strict-markers; no skipped tests
 ```
+
+Configuration comes from environment variables (prefix `ATS_`, see `.env.example`); secrets
+are never read from files in the repo. PII is not logged unless `ATS_LOG_PII=true`.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT, see [LICENSE](LICENSE). Not legal advice; see [LEGAL.md](LEGAL.md).

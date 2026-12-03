@@ -1,0 +1,45 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "vikram.iyer@example.com",
+    "linkedin": null,
+    "location": "Koramangala, Bengaluru, India",
+    "phone": "+919815388387",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Higher Diploma in Electrical Engineering",
+      "end_iso": "2023-06",
+      "institution": "INSEAD",
+      "location": "Mumbai, India",
+      "start_iso": "2019-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Hindi"
+  ],
+  "name": "Vikram Iyer",
+  "projects": [],
+  "skills": [
+    "Emiratisation",
+    "Payroll",
+    "Employee Relations",
+    "Recruitment"
+  ],
+  "summary": "HR Business Partner with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Rolled out an HRIS to 900 employees.",
+        "Hired 120 staff for a new branch."
+      ],
+      "company": "Zenith Pharma Holdings",
+      "end_iso": null,
+      "location": "Mumbai, India",
+      "start_iso": "2024-06",
+      "title": "HR Business Partner"
+    }
+  ]
+}

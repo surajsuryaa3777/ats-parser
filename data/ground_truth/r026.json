@@ -1,0 +1,57 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "huda.abu.zaid@example.com",
+    "linkedin": null,
+    "location": "Smouha, Alexandria, Egypt",
+    "phone": "+201056769959",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Diploma in Hospitality Management",
+      "end_iso": "2022-06",
+      "institution": "University of Toronto",
+      "location": "Cairo, Egypt",
+      "start_iso": "2018-09"
+    }
+  ],
+  "languages": [
+    "Arabic",
+    "English"
+  ],
+  "name": "Huda Abu Zaid",
+  "projects": [],
+  "skills": [
+    "PostgreSQL",
+    "Docker",
+    "Java",
+    "React",
+    "Spring Boot",
+    "Kafka"
+  ],
+  "summary": "Engineering Manager with 2 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Built a payments service handling 1M transactions a day."
+      ],
+      "company": "Northwind Analytics",
+      "end_iso": null,
+      "location": "Alexandria, Egypt",
+      "start_iso": "2025-08",
+      "title": "Engineering Manager"
+    },
+    {
+      "bullets": [
+        "Built a payments service handling 1M transactions a day.",
+        "Cut CI time from 40 to 12 minutes."
+      ],
+      "company": "Atlas Legal Partners",
+      "end_iso": "2024-05",
+      "location": "Alexandria, Egypt",
+      "start_iso": "2022-11",
+      "title": "Senior Software Engineer"
+    }
+  ]
+}

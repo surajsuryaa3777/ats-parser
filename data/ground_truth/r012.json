@@ -1,0 +1,82 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "fatima.sheikh@example.com",
+    "linkedin": null,
+    "location": "Koramangala, Bengaluru, India",
+    "phone": "+919858791045",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Engineering in Civil Engineering",
+      "end_iso": "2010-06",
+      "institution": "University of Mumbai",
+      "location": "Pune, India",
+      "start_iso": "2006-09"
+    },
+    {
+      "degree": "Master of Arts in Education",
+      "end_iso": "2006-06",
+      "institution": "University of Jordan",
+      "location": "Pune, India",
+      "start_iso": "2002-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "Hindi"
+  ],
+  "name": "Fatima Sheikh",
+  "projects": [],
+  "skills": [
+    "VAT Compliance",
+    "Oracle Financials",
+    "Budgeting",
+    "IFRS"
+  ],
+  "summary": "Finance Manager with 4 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Prepared VAT returns for 4 entities."
+      ],
+      "company": "Wadi Telecom",
+      "end_iso": null,
+      "location": "Bengaluru, India",
+      "start_iso": "2025-01",
+      "title": "Finance Manager"
+    },
+    {
+      "bullets": [
+        "Closed monthly books three days faster."
+      ],
+      "company": "Northwind Analytics",
+      "end_iso": "2024-12",
+      "location": "Mumbai, India",
+      "start_iso": "2020-12",
+      "title": "Senior Accountant"
+    },
+    {
+      "bullets": [
+        "Prepared VAT returns for 4 entities.",
+        "Closed monthly books three days faster."
+      ],
+      "company": "Falaj Engineering",
+      "end_iso": "2019-09",
+      "location": "Bengaluru, India",
+      "start_iso": "2015-08",
+      "title": "Accountant"
+    },
+    {
+      "bullets": [
+        "Closed monthly books three days faster."
+      ],
+      "company": "Coral Bay Resorts",
+      "end_iso": "2015-06",
+      "location": "Mumbai, India",
+      "start_iso": "2012-07",
+      "title": "Junior Accountant"
+    }
+  ]
+}

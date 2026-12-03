@@ -1,0 +1,43 @@
+{
+  "certifications": [],
+  "contact": {
+    "email": "grace.okafor@example.com",
+    "linkedin": null,
+    "location": "Toronto, ON, Canada",
+    "phone": "+14165550150",
+    "url": null
+  },
+  "education": [
+    {
+      "degree": "Bachelor of Arts in English Literature",
+      "end_iso": "2024-06",
+      "institution": "Lahore University of Management Sciences",
+      "location": "Toronto, ON",
+      "start_iso": "2020-09"
+    }
+  ],
+  "languages": [
+    "English",
+    "French"
+  ],
+  "name": "Grace Okafor",
+  "projects": [],
+  "skills": [
+    "AutoCAD",
+    "Primavera P6",
+    "Quantity Surveying"
+  ],
+  "summary": "Project Director with 1 role(s) of experience across the region.",
+  "work": [
+    {
+      "bullets": [
+        "Delivered a 22-storey tower on budget."
+      ],
+      "company": "Al Noor Trading Co.",
+      "end_iso": null,
+      "location": "Toronto, ON",
+      "start_iso": "2025-06",
+      "title": "Project Director"
+    }
+  ]
+}

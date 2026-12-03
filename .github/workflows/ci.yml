@@ -6,9 +6,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: sudo apt-get update && sudo apt-get install -y libreoffice-writer-nogui fonts-liberation fonts-dejavu
-      - run: uv sync
+      - run: sudo apt-get update && sudo apt-get install -y libreoffice-writer-nogui fonts-liberation fonts-dejavu fonts-crosextra-carlito
+      - run: uv sync --extra tika
+      - run: bash scripts/setup_tika.sh
+      - run: NLTK_ALLOW_PROXIED_URLOPEN=1 bash scripts/setup_pyresparser.sh
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest --cov=ats_parser
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ats-parser:0.1.0 .
+      - run: bash scripts/docker_smoke.sh

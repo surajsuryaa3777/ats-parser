@@ -1,0 +1,29 @@
+# Export profile: Workday
+# Conservative formatting conventions for ATS-safe output. These are this project's
+# defaults, not rules published by the vendor. Verified only at field level by the
+# round-trip test (export -> re-parse -> diff).
+id: workday
+display_name: Workday
+font: Arial
+font_size_body: 10.5
+font_size_name: 16
+margins_in: 0.8
+columns: 1
+tables: false
+images: false
+text_boxes: false
+header_footer_content: false
+heading_case: upper
+date_format: mon   # mon = "Jan 2020", month = "January 2020", slash = "01/2020"
+contact_layout: single_line   # single_line | stacked
+contact_separator: " | "
+bullet_style: List Bullet
+max_pages: 2
+section_order: [summary, experience, education, skills, certifications, languages]
+headings:
+  summary: Summary
+  experience: Work Experience
+  education: Education
+  skills: Skills
+  certifications: Certifications
+  languages: Languages
