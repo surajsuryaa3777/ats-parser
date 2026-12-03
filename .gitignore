@@ -11,3 +11,5 @@ htmlcov/
 dist/
 build/
 out/
+.venv-pyresparser/
+.tika/

@@ -50,7 +50,7 @@ def register(name: str) -> Callable[[Callable[[], ParserBackend]], Callable[[], 
 
 def _ensure_loaded() -> None:
     # Import modules for their registration side effects.
-    from ats_parser.parsers import commercial, heuristic  # noqa: F401
+    from ats_parser.parsers import commercial, heuristic, pyresparser_backend, tika_backend  # noqa: F401
 
 
 def available_backends() -> list[str]:
