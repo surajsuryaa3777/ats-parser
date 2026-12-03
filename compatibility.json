@@ -1,0 +1,279 @@
+{
+  "fields": [
+    "name",
+    "email",
+    "phone",
+    "location",
+    "work.title",
+    "work.company",
+    "work.start",
+    "work.end",
+    "education.degree",
+    "education.institution",
+    "education.start",
+    "education.end",
+    "skills_present"
+  ],
+  "ground_truths": 50,
+  "matrix": {
+    "heuristic": {
+      "bayt": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 1.0
+      },
+      "greenhouse": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 1.0
+      },
+      "icims": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 1.0
+      },
+      "linkedin": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 1.0
+      },
+      "taleo": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 1.0
+      },
+      "workday": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 1.0
+      }
+    },
+    "tika": {
+      "bayt": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 0.960784
+      },
+      "greenhouse": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 0.960784
+      },
+      "icims": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 0.960784
+      },
+      "linkedin": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 0.960784
+      },
+      "taleo": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 0.960784
+      },
+      "workday": {
+        "education.degree": 1.0,
+        "education.end": 1.0,
+        "education.institution": 1.0,
+        "education.start": 1.0,
+        "email": 1.0,
+        "location": 1.0,
+        "name": 1.0,
+        "phone": 1.0,
+        "skills_present": 1.0,
+        "work.company": 1.0,
+        "work.end": 1.0,
+        "work.start": 1.0,
+        "work.title": 0.960784
+      }
+    }
+  },
+  "profiles": [
+    "bayt",
+    "greenhouse",
+    "icims",
+    "linkedin",
+    "taleo",
+    "workday"
+  ],
+  "totals": {
+    "heuristic": {
+      "bayt": {
+        "fields_ok": 1820,
+        "fields_total": 1820,
+        "summary": "1820/1820 fields parsed"
+      },
+      "greenhouse": {
+        "fields_ok": 1820,
+        "fields_total": 1820,
+        "summary": "1820/1820 fields parsed"
+      },
+      "icims": {
+        "fields_ok": 1820,
+        "fields_total": 1820,
+        "summary": "1820/1820 fields parsed"
+      },
+      "linkedin": {
+        "fields_ok": 1820,
+        "fields_total": 1820,
+        "summary": "1820/1820 fields parsed"
+      },
+      "taleo": {
+        "fields_ok": 1820,
+        "fields_total": 1820,
+        "summary": "1820/1820 fields parsed"
+      },
+      "workday": {
+        "fields_ok": 1820,
+        "fields_total": 1820,
+        "summary": "1820/1820 fields parsed"
+      }
+    },
+    "tika": {
+      "bayt": {
+        "fields_ok": 1812,
+        "fields_total": 1820,
+        "summary": "1812/1820 fields parsed"
+      },
+      "greenhouse": {
+        "fields_ok": 1812,
+        "fields_total": 1820,
+        "summary": "1812/1820 fields parsed"
+      },
+      "icims": {
+        "fields_ok": 1812,
+        "fields_total": 1820,
+        "summary": "1812/1820 fields parsed"
+      },
+      "linkedin": {
+        "fields_ok": 1812,
+        "fields_total": 1820,
+        "summary": "1812/1820 fields parsed"
+      },
+      "taleo": {
+        "fields_ok": 1812,
+        "fields_total": 1820,
+        "summary": "1812/1820 fields parsed"
+      },
+      "workday": {
+        "fields_ok": 1812,
+        "fields_total": 1820,
+        "summary": "1812/1820 fields parsed"
+      }
+    }
+  },
+  "what": "export -> re-parse -> diff, per profile and field (DOCX + PDF)"
+}
